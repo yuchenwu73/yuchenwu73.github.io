@@ -19,6 +19,7 @@
             Submitted to <i><b>AAAI 2027</b></i>, under review.
         </p>
         <p class="publication-links">
+            <a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer">PDF (review version)</a>
             <a href="/geobox-r1/" target="_blank" rel="noopener noreferrer">Project Page</a>
             <a href="https://github.com/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer">Code</a>
             <button type="button" class="bibtex-button" data-bibtex-id="bibtex-geoboxr1">BibTeX</button>
@@ -53,6 +54,9 @@
         <p class="publication-info">
             Submitted to <i><b>AAAI 2027</b></i>, under review.
         </p>
+        <p class="publication-links">
+            <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer">PDF (review version)</a>
+        </p>
     </div>
 </div>
 
@@ -71,6 +75,9 @@
         </p>
         <p class="publication-info">
             Submitted to <i><b>NeurIPS 2026</b></i>, under review.
+        </p>
+        <p class="publication-links">
+            <a href="/paper/risk-controlled-online-tta.pdf" target="_blank" rel="noopener noreferrer">PDF (review version)</a>
         </p>
     </div>
 </div>

@@ -22,6 +22,7 @@
             已投稿至 <i><b>AAAI 2027</b></i>，审稿中。
         </p>
         <p class="publication-links">
+            <a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer">PDF（审稿版）</a>
             <a href="/geobox-r1/" target="_blank" rel="noopener noreferrer">项目主页</a>
             <a href="https://github.com/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer">代码</a>
             <button type="button" class="bibtex-button" data-bibtex-id="bibtex-geoboxr1">BibTeX</button>
@@ -59,6 +60,9 @@
         <p class="publication-info">
             已投稿至 <i><b>AAAI 2027</b></i>，审稿中。
         </p>
+        <p class="publication-links">
+            <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer">PDF（审稿版）</a>
+        </p>
     </div>
 </div>
 
@@ -80,6 +84,9 @@
         </p>
         <p class="publication-info">
             已投稿至 <i><b>NeurIPS 2026</b></i>，审稿中。
+        </p>
+        <p class="publication-links">
+            <a href="/paper/risk-controlled-online-tta.pdf" target="_blank" rel="noopener noreferrer">PDF（审稿版）</a>
         </p>
     </div>
 </div>
