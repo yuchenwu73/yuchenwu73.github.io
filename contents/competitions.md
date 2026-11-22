@@ -1,3 +1,4 @@
+- 🥈 Second Prize, "HUAWEI Cup" The 23rd China Post-Graduate Mathematical Contest in Modeling, 2026
 - 🥈 Second Prize, "HUAWEI Cup" The 22nd China Post-Graduate Mathematical Contest in Modeling, 2025
 - 🥈 Second Prize,  "Jiebang Guashuai" Grand Challenge (AI Track), The 19th "Challenge Cup" China Mobile National College Students' Extracurricular Academic Science and Technology Competition, 2025
 - 🥈 Silver Award, Sichuan International College Students' Innovation Competition, 2025
