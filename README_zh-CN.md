@@ -7,7 +7,7 @@
 
 ## 关于
 
-这是我的个人学术主页的源代码，托管在 [https://wycwzj.cyou](https://wycwzj.cyou)。
+这是我的个人学术主页的源代码，托管在 [https://yuchenwu73.github.io](https://yuchenwu73.github.io)。
 
 ## 特性
 
