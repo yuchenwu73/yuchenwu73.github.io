@@ -4,8 +4,10 @@
 
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
-        <div class="publication-image-container">
-            <img src="/static/assets/urbaneagle-4k-aaai2027.png" class="img-fluid publication-image" alt="UrbanEagle-4K 基准构建流程">
+        <div class="publication-image-container text-center">
+            <a href="/static/assets/urbaneagle-4k-figure-3.jpg" target="_blank" rel="noopener noreferrer" title="查看图 3 原图">
+                <img src="/static/assets/urbaneagle-4k-figure-3.jpg" width="300" height="348" class="img-fluid" alt="UrbanEagle-4K 的 13,261 组问答按两个层次、六项任务划分。下方图标展示了 21 类城市治理事件。">
+            </a>
         </div>
     </div>
     <div class="col-md-6">

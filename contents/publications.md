@@ -4,8 +4,10 @@
 
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
-        <div class="publication-image-container">
-            <img src="/static/assets/urbaneagle-4k-aaai2027.png" class="img-fluid publication-image" alt="UrbanEagle-4K Benchmark Construction Pipeline">
+        <div class="publication-image-container text-center">
+            <a href="/static/assets/urbaneagle-4k-figure-3.jpg" target="_blank" rel="noopener noreferrer" title="View Figure 3 at full size">
+                <img src="/static/assets/urbaneagle-4k-figure-3.jpg" width="300" height="348" class="img-fluid" alt="UrbanEagle-4K divides 13,261 question–answer pairs into two levels and six tasks. The icons below show 21 types of urban governance events.">
+            </a>
         </div>
     </div>
     <div class="col-md-6">
