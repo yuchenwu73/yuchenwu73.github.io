@@ -19,10 +19,10 @@
             Chenxi Lan<sup>*</sup>, <b><u>Yuchen Wu</u></b><sup>*</sup>, Minghang Zhou, Tianyu Li, Zhihao Qiu, and Guoqing Wang<sup>&dagger;</sup>
         </p>
         <p class="publication-info">
-            已投稿至 <i><b>AAAI 2027</b></i>，审稿中。
+            2026 年预印本
         </p>
         <p class="publication-links">
-            <a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer">PDF（审稿版）</a>
+            <a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
             <a href="/geobox-r1/" target="_blank" rel="noopener noreferrer">项目主页</a>
             <a href="https://github.com/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer">代码</a>
             <button type="button" class="bibtex-button" data-bibtex-id="bibtex-geoboxr1">BibTeX</button>
@@ -44,31 +44,6 @@
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
-            <img src="/static/assets/urbaneagle-4k-aaai2027.png" class="img-fluid publication-image" alt="UrbanEagle-4K 基准构建流程">
-        </div>
-    </div>
-    <div class="col-md-6">
-        <h3 class="publication-title">
-            UrbanEagle-4K：面向低空城市治理、带视觉证据路由的分层基准
-        </h3>
-        <p class="publication-subtitle">
-            UrbanEagle-4K: A Hierarchical Benchmark with Visual Evidence Routing for Low-Altitude Urban Governance
-        </p>
-        <p class="publication-authors">
-            Yangming Zhang<sup>*</sup>, Jiening Zhang<sup>*</sup>, <b><u>Yuchen Wu</u></b>, Zhihao Qiu, Tianyu Li, Guoqing Wang<sup>&dagger;</sup>, and Peng Wang
-        </p>
-        <p class="publication-info">
-            已投稿至 <i><b>AAAI 2027</b></i>，审稿中。
-        </p>
-        <p class="publication-links">
-            <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer">PDF（审稿版）</a>
-        </p>
-    </div>
-</div>
-
-<div class="publication-card row align-items-center mb-4">
-    <div class="col-md-6">
-        <div class="publication-image-container">
             <img src="/static/assets/risk-otta-neurips2026.png" class="img-fluid publication-image" alt="风险可控在线测试时自适应概览">
         </div>
     </div>
@@ -83,10 +58,11 @@
             Pengwei Yang, Yeran Zhang, <b><u>Yuchen Wu</u></b>, Tianyu Li, Guoqing Wang<sup>&dagger;</sup>, and Yang Yang
         </p>
         <p class="publication-info">
-            已投稿至 <i><b>NeurIPS 2026</b></i>，审稿中。
+            2026 年预印本
         </p>
         <p class="publication-links">
-            <a href="/paper/risk-controlled-online-tta.pdf" target="_blank" rel="noopener noreferrer">PDF（审稿版）</a>
+            <a href="/paper/risk-controlled-online-tta.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a href="https://github.com/neurips-anonymous-submission/risk-controlled-otta" target="_blank" rel="noopener noreferrer">代码</a>
         </p>
     </div>
 </div>

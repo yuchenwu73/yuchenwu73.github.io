@@ -1,6 +1,38 @@
 <p class="publication-note">
-    <sup>&dagger;</sup> Corresponding author.
+    <sup>*</sup> Equal contribution. <sup>&dagger;</sup> Corresponding author.
 </p>
+
+<div class="publication-card row align-items-center mb-4">
+    <div class="col-md-6">
+        <div class="publication-image-container">
+            <img src="/static/assets/urbaneagle-4k-aaai2027.png" class="img-fluid publication-image" alt="UrbanEagle-4K Benchmark Construction Pipeline">
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h3 class="publication-title">
+            UrbanEagle-4K: A Hierarchical Benchmark with Visual Evidence Routing for Low-Altitude Urban Governance
+        </h3>
+        <p class="publication-authors">
+            Yangming Zhang<sup>*</sup>, Jiening Zhang<sup>*</sup>, <b><u>Yuchen Wu</u></b>, Zhihao Qiu, Tianyu Li, Guoqing Wang<sup>&dagger;</sup>, and Peng Wang
+        </p>
+        <p class="publication-info">
+            Accepted to the 41st AAAI Conference on Artificial Intelligence (<i><b>AAAI 2027</b></i>).
+        </p>
+        <p class="publication-links">
+            <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-urbaneagle4k">BibTeX</button>
+        </p>
+        <script type="application/x-bibtex" id="bibtex-urbaneagle4k">
+@inproceedings{zhang2027urbaneagle,
+  title     = {{UrbanEagle-4K}: A Hierarchical Benchmark with Visual Evidence Routing for Low-Altitude Urban Governance},
+  author    = {Zhang, Yangming and Zhang, Jiening and Wu, Yuchen and Qiu, Zhihao and Li, Tianyu and Wang, Guoqing and Wang, Peng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  note      = {To appear}
+}
+        </script>
+    </div>
+</div>
 
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
