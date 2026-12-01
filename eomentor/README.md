@@ -2,6 +2,10 @@
 
 **Correcting Observation and Localization Errors for Remote Sensing Visual Grounding**
 
+Yuchen Wu, Zhihao Qiu†, Tianyu Li, Yulian Li, Jinyu Guo, and Guoqing Wang
+
+† Corresponding author. Submitted to CVPR 2027.
+
 Given an overhead image and a description such as “1 gray airplane,” EOMentor can answer from the full image or zoom in once before drawing a box. A crop can reveal a small target, but a poorly placed window can cut it in half or miss it entirely. Even with the right view, the box can still have the wrong position or orientation.
 
 ![A gray airplane localized in the full image and after zooming, followed by examples of crop selection and oriented-box placement.](assets/observation-and-localization.png)

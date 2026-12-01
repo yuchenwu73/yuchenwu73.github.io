@@ -5,6 +5,21 @@
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
+            <a href="/eomentor/"><img src="/eomentor/assets/look2box.png" class="img-fluid publication-image" loading="lazy" alt="EOMentor 方法总览，展示 Look2Box 的观察动作纠正与几何后缀纠正"></a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h3 class="publication-title">EOMentor：纠正遥感视觉定位中的观察与定位误差</h3>
+        <p class="publication-subtitle">EOMentor: Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</p>
+        <p class="publication-authors"><b><u>Yuchen Wu</u></b>、Zhihao Qiu<sup>&dagger;</sup>、Tianyu Li、Yulian Li、Jinyu Guo、Guoqing Wang</p>
+        <p class="publication-info">已投稿 CVPR 2027。</p>
+        <p class="publication-links"><a href="/eomentor/">论文主页</a></p>
+    </div>
+</div>
+
+<div class="publication-card row align-items-center mb-4">
+    <div class="col-md-6">
+        <div class="publication-image-container">
             <img src="/geobox-r1/static/images/fig2-pipeline.png" class="img-fluid publication-image" alt="GeoBox-R1 概览">
         </div>
     </div>

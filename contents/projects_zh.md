@@ -1,19 +1,6 @@
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
-            <a href="/eomentor/"><img src="/eomentor/assets/case-prediction.png" class="img-fluid publication-image" loading="lazy" alt="遥感图像中的飞机定位示例"></a>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <h3 class="publication-title">EOMentor：纠正遥感视觉定位中的观察与定位误差</h3>
-        <p class="publication-info">给定一张遥感图像和一句目标描述，EOMentor 学习何时裁剪放大，以及如何用水平框或旋转框准确标出目标。</p>
-        <p class="publication-links"><a href="/eomentor/">交互式项目主页</a></p>
-    </div>
-</div>
-
-<div class="publication-card row align-items-center mb-4">
-    <div class="col-md-6">
-        <div class="publication-image-container">
             <img src="/static/assets/lrs-detr-aust2025.png" class="img-fluid publication-image" alt="LRS-DETR 项目">
         </div>
     </div>

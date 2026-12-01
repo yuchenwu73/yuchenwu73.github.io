@@ -13,6 +13,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .skip:focus { top: .5rem; }
 .publication-header .hero-body { padding: clamp(2.75rem, 5.5vw, 5rem) 1.25rem 2rem; }
 .publication-title { max-width: 920px; margin-inline: auto; color: var(--ink); font-size: clamp(2rem, 4.1vw, 3.15rem); line-height: 1.12; letter-spacing: -.038em; text-wrap: balance; }
+.paper-authors { margin-top: 1rem; font-size: 1.12rem; text-wrap: balance; }
+.paper-correspondence { font-size: .9rem; color: var(--muted); }
+.paper-status { margin-top: .5rem; font-weight: 600; }
 .publication-header .publication-subtitle { max-width: 680px; margin: 1rem auto 1.35rem; color: var(--muted); line-height: 1.5; font-size: 1.13rem; }
 .publication-links.buttons { margin: 0; gap: .55rem; }
 .publication-links.buttons .button { margin: 0; min-width: 95px; font-size: .94rem; }
