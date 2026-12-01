@@ -1,6 +1,19 @@
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
+            <a href="/eomentor/"><img src="/eomentor/assets/case-prediction.png" class="img-fluid publication-image" loading="lazy" alt="An airplane localized in an overhead image"></a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h3 class="publication-title">EOMentor: Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</h3>
+        <p class="publication-info">EOMentor learns when to zoom in on an overhead image and how to place a horizontal or oriented box around the object described in a query.</p>
+        <p class="publication-links"><a href="/eomentor/">Interactive project page</a></p>
+    </div>
+</div>
+
+<div class="publication-card row align-items-center mb-4">
+    <div class="col-md-6">
+        <div class="publication-image-container">
             <img src="/static/assets/lrs-detr-aust2025.png" class="img-fluid publication-image" alt="LRS-DETR Project">
         </div>
     </div>
