@@ -3,47 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f6ee">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="EOMentor learns where to look and how to localize a described object in remote sensing imagery. Explore the crop tool, EarthCues dataset and Look2Box training method.">
   <title>EOMentor · Remote Sensing Visual Grounding</title>
+  <link rel="stylesheet" href="../geobox-r1/static/css/bulma.min.css">
   <link rel="stylesheet" href="project.css">
   <script src="project.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="page-width masthead-inner">
-      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>EOMentor</a>
-      <nav aria-label="Project sections">
-        <a href="#method">Method</a><a href="#dataset">Dataset</a><a href="#results">Results</a>
-      </nav>
-    </div>
-  </header>
   <main id="main">
-    <section class="hero">
-      <div class="page-width hero-inner">
-        <div class="hero-text">
-          <p class="discipline">Remote sensing visual grounding</p>
-          <h1><span>EO</span>Mentor</h1>
-          <p class="paper-title">Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</p>
-          <p class="standfirst">A grounding model can look in the right image and still draw the wrong box. EOMentor learns when to zoom in and how to correct the target’s position and orientation.</p>
+    <header class="hero publication-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title publication-title">EOMentor: Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</h1>
+              <p class="subtitle publication-subtitle">EOMentor learns when to zoom in on an overhead image and how to place a box around the object described in a query.</p>
+              <nav class="publication-links buttons is-centered" aria-label="Explore the project">
+                <a class="button is-dark is-rounded" href="#method">Method</a>
+                <a class="button is-dark is-rounded" href="#dataset">EarthCues</a>
+                <a class="button is-dark is-rounded" href="#results">Results</a>
+              </nav>
+            </div>
+          </div>
         </div>
+      </div>
+    </header>
+    <section class="hero teaser" aria-label="Interactive grounding example">
+      <div class="container is-max-desktop">
         <figure class="case" aria-labelledby="case-query">
-          <div class="figure-meta"><span>Grounding example</span><span id="case-source">SFT only · DIOR-RSVG · HBB</span></div>
           <div class="case-frame">
             <img id="case-image" src="assets/case-full.png" alt="Full airport image from DIOR-RSVG with the selected crop window outlined in dashed blue." fetchpriority="high" width="800" height="800">
           </div>
-          <div class="views" role="group" aria-label="Choose an example view">
-            <button type="button" data-view="full" aria-pressed="true">Full image</button>
-            <button type="button" data-view="crop" aria-pressed="false">Crop</button>
-            <button type="button" data-view="prediction" aria-pressed="false">Prediction</button>
+          <div class="case-controls">
+            <p class="figure-meta" id="case-source">SFT only · DIOR-RSVG · HBB</p>
+            <p class="query" id="case-query">“The airplane is below the airplane on the upper right”</p>
+            <div class="views" role="group" aria-label="Choose an example view">
+              <button type="button" data-view="full" aria-pressed="true">Full image</button>
+              <button type="button" data-view="crop" aria-pressed="false">Crop</button>
+              <button type="button" data-view="prediction" aria-pressed="false">Prediction</button>
+            </div>
+            <p id="case-note" class="case-note" aria-live="polite">The dashed blue outline marks the window selected by the SFT checkpoint.</p>
           </div>
-          <p class="query" id="case-query">“The airplane is below the airplane on the upper right”</p>
-          <figcaption id="case-note" class="case-note" aria-live="polite">The dashed blue outline marks the window selected by the SFT checkpoint.</figcaption>
         </figure>
       </div>
     </section>
-    <article class="page-width article">
+    <article class="section project-body"><div class="container is-max-desktop">
       <section aria-labelledby="method" class="chapter">
         <header class="section-intro">
           <h2 id="method">How Look2Box learns</h2>
@@ -98,8 +104,11 @@
           <p class="table-note">Scores are macro-averaged over four HBB benchmarks and three OBB benchmarks. A prediction counts as correct at an overlap of at least 0.5, using rotated IoU for oriented boxes.</p>
         </div>
       </section>
-    </article>
+    </div></article>
   </main>
-  <footer class="page-width"><span>EOMentor</span><a href="../">Research homepage <span aria-hidden="true">↗</span></a></footer>
+  <footer class="footer"><div class="container is-max-desktop has-text-centered">
+    <p><a href="../">Research homepage</a></p>
+    <p>Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> and <a href="https://nerfies.github.io/">Nerfies</a>, under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </div></footer>
 </body>
 </html>

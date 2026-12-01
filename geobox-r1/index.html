@@ -20,16 +20,21 @@
 <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
 <link rel="stylesheet" href="static/css/index.css">
 <style>
-.hero.is-head { background: linear-gradient(165deg,#e9eff7 0%,#dbe6f3 55%,#cddcee 100%);
-  border-bottom:1px solid #c3d3e6; padding:3.5rem 0 3rem; }
-.hero.is-head .title { color:#0f172a !important; }
-.hero.is-head .publication-authors, .hero.is-head .is-size-5 { color:#334155 !important; }
-.hero.is-head .venue { display:inline-block; margin-top:.9rem; padding:.3rem 1rem; border:1px solid #b8c7d9;
-  border-radius:999px; font-size:.95rem; letter-spacing:.02em; color:#33507a; background:#fff; }
-.hero.is-head .institution { color:#64748b !important; }
-.hero.is-head .publication-links .button.is-dark { background:#33507a; border-color:#33507a; }
-.hero.is-head .publication-links .button.is-dark:hover { background:#28405f; }
-.publication-title { font-family:'Google Sans',sans-serif; line-height:1.22; }
+.hero.is-head { background:#fff; }
+.hero.is-head .hero-body { padding:clamp(2.75rem, 6vw, 4.5rem) 1.5rem 1.25rem; }
+.hero.is-head .publication-title { color:#252525 !important; line-height:1.2 !important;
+  margin:0 auto 1.35rem !important; text-wrap:balance; }
+.hero.is-head .publication-authors { color:#353535; margin-bottom:0; }
+.hero.is-head .institution { margin-top:.45rem; }
+.hero.is-head .author-notes { margin-top:.4rem; color:#626262; }
+.hero.is-head .venue { margin-top:.8rem; color:#505050; font-weight:600; }
+.hero.is-head .publication-links { display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
+.hero.is-head .publication-links a { margin:0; }
+.hero.is-head .publication-links .button.is-dark { background:#333 !important; box-shadow:none; }
+.hero.is-head .publication-links .button.is-dark:hover,
+.hero.is-head .publication-links .button.is-dark:focus-visible { background:#151515 !important; }
+.hero.is-light.section-tight { background:#fafafa; border-color:#ececec; }
+.hero.section-tight > .container { width:100%; min-width:0; }
 .teaser-wrap { max-width:1000px; margin:0 auto; }
 .teaser-wrap video { width:100%; border-radius:12px; box-shadow:0 12px 34px rgba(15,23,42,.22); display:block; }
 .headline { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin:2.2rem auto 0; max-width:940px; }
@@ -77,7 +82,7 @@ table.res-table.compact { font-size:.86rem; }
 table.res-table tfoot td { border-top:2px solid #334155; font-weight:700; }
 .tbl-note { font-size:.82rem; color:#64748b; text-align:center; margin-top:.7rem; }
 .two-col { display:flex; flex-wrap:wrap; gap:2rem; }
-.two-col > div { flex:1 1 320px; }
+.two-col > div { flex:1 1 320px; min-width:0; }
 .stage-card { background:#f8fafc; border-left:4px solid #2c5282; border-radius:8px; padding:1.1rem 1.3rem; }
 .stage-card h4 { font-family:'Google Sans',sans-serif; font-weight:600; color:#1e3a5f; margin-bottom:.5rem; }
 .fig-cap { font-size:.88rem; color:#475569; margin-top:.7rem; }
@@ -105,16 +110,16 @@ window.MathJax = {
 <section class="hero is-head"><div class="hero-body"><div class="container is-max-desktop">
 <div class="columns is-centered"><div class="column has-text-centered">
 <h1 class="title is-2 publication-title">GeoBox-R1: Curriculum-Guided SFT and Geometric RL for Unified Box-Level Remote Sensing Visual Grounding</h1>
-<div class="is-size-5 publication-authors"><span class="author-block"><span class="author-block">Chenxi Lan<sup>*</sup></span>,
+<div class="is-size-5 publication-authors"><span class="author-block">Chenxi Lan<sup>*</sup></span>,
 <span class="author-block">Yuchen Wu<sup>*</sup></span>,
 <span class="author-block">Minghang Zhou</span>,
 <span class="author-block">Tianyu Li</span>,
 <span class="author-block">Zhihao Qiu</span>,
-<span class="author-block">Guoqing Wang<sup>†</sup></span></span></div>
-<div class="is-size-6 publication-authors institution" style="margin-top:.6rem">University of Electronic Science and Technology of China</div>
-<div class="is-size-6 publication-authors" style="margin-top:.5rem;color:#64748b"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</div>
-<div><span class="venue">Preprint, 2026</span></div>
-<div class="column has-text-centered" style="margin-top:1.4rem"><div class="publication-links"><span class="link-block"><a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer"
+<span class="author-block">Guoqing Wang<sup>†</sup></span></div>
+<div class="is-size-6 publication-authors institution">University of Electronic Science and Technology of China</div>
+<div class="is-size-6 publication-authors author-notes"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</div>
+<p class="venue">Preprint, 2026</p>
+<div class="publication-links"><span class="link-block"><a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer"
    class="external-link button is-normal is-rounded is-dark">
    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (PDF)</span></a></span>
 <span class="link-block"><a href="https://github.com/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer"
@@ -122,7 +127,7 @@ window.MathJax = {
    <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
 <span class="link-block"><a href="https://huggingface.co/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer"
    class="external-link button is-normal is-rounded is-dark">
-   <span class="icon"><i class="fas fa-robot"></i></span><span>Model</span></a></span></div></div>
+   <span class="icon"><i class="fas fa-robot"></i></span><span>Model</span></a></span></div>
 </div></div></div></div></section>
 <section class="hero teaser"><div class="container is-max-desktop"><div class="hero-body">
 <div class="teaser-wrap"><video controls autoplay muted loop playsinline><source src="static/videos/geobox-r1-demo.mp4" type="video/mp4"></video></div>
