@@ -11,14 +11,14 @@
 <meta property="og:url" content="https://yuchenwu73.github.io/geobox-r1/"/>
 <meta property="og:image" content="https://yuchenwu73.github.io/geobox-r1/static/images/fig2-pipeline.png"/>
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="static/images/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+<link rel="icon" href="static/images/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png?v=2">
 <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 <link rel="stylesheet" href="static/css/bulma.min.css">
 <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
 <link rel="stylesheet" href="static/css/bulma-slider.min.css">
 <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-<link rel="stylesheet" href="static/css/index.css">
+<link rel="stylesheet" href="static/css/index.css?v=2">
 <style>
 .hero.is-head { background:#fff; }
 .hero.is-head .hero-body { padding:clamp(2.75rem, 6vw, 4.5rem) 1.5rem 1.25rem; }
@@ -33,66 +33,62 @@
 .hero.is-head .publication-links .button.is-dark { background:#333 !important; box-shadow:none; }
 .hero.is-head .publication-links .button.is-dark:hover,
 .hero.is-head .publication-links .button.is-dark:focus-visible { background:#151515 !important; }
-.hero.is-light.section-tight { background:#fafafa; border-color:#ececec; }
 .hero.section-tight > .container { width:100%; min-width:0; }
 .teaser-wrap { max-width:1000px; margin:0 auto; }
-.teaser-wrap video { width:100%; border-radius:12px; box-shadow:0 12px 34px rgba(15,23,42,.22); display:block; }
+.teaser-wrap video { width:100%; border-radius:12px; box-shadow:var(--shadow-lg); display:block; }
 .headline { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin:2.2rem auto 0; max-width:940px; }
-.headline .card { flex:1 1 190px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:1.1rem .8rem; text-align:center; }
-.headline .num { font-size:1.85rem; font-weight:700; color:#1e3a5f; font-family:'Google Sans',sans-serif; line-height:1.1; }
-.headline .lab { font-size:.82rem; color:#64748b; margin-top:.35rem; }
+.headline .card { flex:1 1 190px; background:var(--background-primary); border:1px solid var(--border-color); border-radius:12px; padding:1.1rem .8rem; text-align:center; }
+.headline .num { font-size:1.85rem; font-weight:700; color:var(--primary-color); font-family:'Google Sans',sans-serif; line-height:1.1; }
+.headline .lab { font-size:.82rem; color:var(--text-secondary); margin-top:.35rem; }
 .metric-tabs { margin-bottom:.6rem !important; }
 .metric-tabs ul { border-bottom:none !important; }
-/* 未激活：淡灰。锁死 hover/focus/active，避免 Bulma 默认深色在点击后残留，
-   两组 tab（HBB 在白底、OBB 在 hero is-light 底）才会完全一致。 */
-.metric-tabs.is-toggle li a,
-.metric-tabs.is-toggle li a:hover,
-.metric-tabs.is-toggle li a:focus,
-.metric-tabs.is-toggle li a:active,
-.hero .metric-tabs.is-toggle li a {
-  background-color:#eef2f7 !important; border-color:#dbe3ec !important; color:#64748b !important;
-  font-weight:500; box-shadow:none !important; transition:background-color .15s ease, color .15s ease; }
-.metric-tabs.is-toggle li a:hover,
-.hero .metric-tabs.is-toggle li a:hover {
-  background-color:#e2e9f2 !important; color:#33507a !important; }
-.metric-tabs.is-toggle li.is-active a,
-.metric-tabs.is-toggle li.is-active a:hover,
-.metric-tabs.is-toggle li.is-active a:focus,
-.metric-tabs.is-toggle li.is-active a:active,
-.hero .metric-tabs.is-toggle li.is-active a {
-  background-color:#d6e4f7 !important; border-color:#adc8e8 !important; color:#1d4ed8 !important;
-  font-weight:600; box-shadow:none !important; }
+/* Bulma inherits link colors in light sections. Keep both tab groups on the same palette. */
+.section .tabs.metric-tabs.is-toggle li a {
+  --tab-text:var(--text-secondary);
+  background-color:var(--background-accent); border-color:var(--border-color); color:var(--tab-text) !important;
+  opacity:1; font-weight:500; transition:background-color .15s ease, color .15s ease; }
+.section .tabs.metric-tabs.is-toggle li a:hover {
+  --tab-text:var(--primary-color);
+  background-color:var(--accent-soft); border-color:var(--border-color); }
+.section .tabs.metric-tabs.is-toggle li.is-active a,
+.section .tabs.metric-tabs.is-toggle li.is-active a:hover {
+  --tab-text:var(--primary-color);
+  background-color:var(--accent-selected); border-color:var(--accent-color);
+  font-weight:600; }
 .tab-pane { display:none; }
 .tab-pane.is-active { display:block; }
 .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-table.res-table { border-collapse:collapse; margin:0 auto; font-size:.83rem; font-variant-numeric:tabular-nums; background:#fff; }
+table.res-table { border-collapse:collapse; margin:0 auto; font-size:.83rem; font-variant-numeric:tabular-nums; background:var(--background-primary); }
 table.res-table th, table.res-table td { padding:.42rem .58rem; text-align:right; white-space:nowrap; border:none; }
-table.res-table thead th { border-bottom:2px solid #334155; font-weight:600; color:#0f172a; text-align:right; }
+table.res-table thead th { border-bottom:2px solid var(--text-secondary); font-weight:600; color:var(--text-primary); text-align:right; }
 table.res-table th.model, table.res-table td.model { text-align:left; }
 table.res-table td.model { font-weight:500; }
-table.res-table th.avg, table.res-table td.avg { background:#f1f5f9; font-weight:600; }
-table.res-table tr.group td { text-align:left; font-style:italic; color:#475569; background:#f8fafc;
-  border-top:1px solid #cbd5e1; border-bottom:1px solid #e2e8f0; font-size:.8rem; padding:.34rem .58rem; }
-table.res-table tr.ours { background:#eff6ff; }
-table.res-table tr.final { background:#dbeafe; font-weight:600; }
-table.res-table tr.final td.model::before { content:"\2605 "; color:#2563eb; }
-table.res-table .best { color:#dc2626; font-weight:700; }
-table.res-table .second { color:#2563eb; text-decoration:underline; text-underline-offset:2px; }
+table.res-table th.avg, table.res-table td.avg { background:var(--background-accent); font-weight:600; }
+table.res-table tr.group td { text-align:left; font-style:italic; color:var(--text-secondary); background:var(--background-secondary);
+  border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color); font-size:.8rem; padding:.34rem .58rem; }
+table.res-table tr.ours { background:var(--background-secondary); }
+table.res-table tr.final { background:var(--accent-selected); font-weight:600; }
+table.res-table tr.final td.avg { background:inherit; }
+table.res-table tr.final td.model::before { content:"\2605 "; color:var(--primary-color); }
+table.res-table .best, .table-key .best { color:var(--primary-color); font-weight:700; }
+table.res-table .second, .table-key .second { text-decoration:underline; text-underline-offset:2px; }
+table.res-table .second { font-weight:400; }
 table.res-table.compact { font-size:.86rem; }
-table.res-table tfoot td { border-top:2px solid #334155; font-weight:700; }
-.tbl-note { font-size:.82rem; color:#64748b; text-align:center; margin-top:.7rem; }
+table.res-table tfoot td { border-top:2px solid var(--text-secondary); font-weight:700; }
+.table-key { margin-bottom:1.2rem; color:var(--text-secondary); }
+.tbl-note { font-size:.82rem; color:var(--text-secondary); text-align:center; margin-top:.7rem; }
 .two-col { display:flex; flex-wrap:wrap; gap:2rem; }
 .two-col > div { flex:1 1 320px; min-width:0; }
-.stage-card { background:#f8fafc; border-left:4px solid #2c5282; border-radius:8px; padding:1.1rem 1.3rem; }
-.stage-card h4 { font-family:'Google Sans',sans-serif; font-weight:600; color:#1e3a5f; margin-bottom:.5rem; }
-.fig-cap { font-size:.88rem; color:#475569; margin-top:.7rem; }
+.stage-card { background:var(--background-primary); border-left:4px solid var(--accent-color); border-radius:8px; padding:1.1rem 1.3rem; }
+.stage-card h4 { font-family:'Google Sans',sans-serif; font-weight:600; color:var(--primary-color); margin-bottom:.5rem; }
+.fig-cap { font-size:.88rem; color:var(--text-secondary); margin-top:.7rem; }
 .qual-item { margin-bottom:2.6rem; }
 .qual-item:last-child { margin-bottom:0; }
-.qual-item img { width:100%; border-radius:8px; border:1px solid #e2e8f0; background:#fff; }
+.qual-item img { width:100%; border-radius:8px; border:1px solid var(--border-color); background:var(--background-primary); }
 .section-tight { padding-top:2.4rem; padding-bottom:2.4rem; }
 /* 公式：块级居中，字号略小于正文以免压过文字 */
 .eq { margin:1rem 0 .3rem; text-align:center; font-size:1.02rem; overflow-x:auto; }
-.eq-note { font-size:.85rem; color:#64748b; text-align:center; margin-bottom:1.1rem; }
+.eq-note { font-size:.85rem; color:var(--text-secondary); text-align:center; margin-bottom:1.1rem; }
 mjx-container[display="true"] { margin:.6rem 0 !important; }
 </style>
 <script>
@@ -159,14 +155,14 @@ window.MathJax = {
 <div><div class="stage-card"><h4>Stage 2 — Geometric RL with GDPO</h4><p>Two rule-based geometric rewards, no learned reward model:</p><ul><li><b>Rotated IoU</b> gives direct overlap supervision for oriented boxes.</li><li><b>Adaptive Wasserstein distance</b> stays informative when RIoU saturates near zero, common for small or elongated targets.</li></ul><div class="eq">$$r^{\mathrm{WD}}=\frac{\tau}{\tau+W_2},\qquad\tau=\tau_c\sqrt{\mathrm{Tr}(\boldsymbol{\Sigma}_g)}$$</div><p class="eq-note">Scaling $\tau$ with target size keeps reward sensitivity comparable across scales; a fixed $\tau$ systematically under-rewards large objects.</p><p>Equal weights ($\lambda_k=0.5$ each), on a 20% OBB subset (19,357 of 96,791).</p></div></div>
 </div>
 <div style="margin-top:2.2rem">
-<h4 style="font-family:'Google Sans',sans-serif;font-weight:600;color:#1e3a5f;text-align:center;margin-bottom:.2rem">Reward-decoupled advantage</h4>
+<h4 style="font-family:'Google Sans',sans-serif;font-weight:600;color:var(--primary-color);text-align:center;margin-bottom:.2rem">Reward-decoupled advantage</h4>
 <div class="eq">$$\tilde{A}_i=\sum_{k\in\{\mathrm{RIoU},\mathrm{WD}\}}\lambda_k\,\frac{r_i^{(k)}-\bar{r}^{(k)}}{\sigma^{(k)}+\varepsilon}\qquad\qquad\hat{A}_i=\frac{\tilde{A}_i-\mu_{\mathcal{B}}(\tilde{A})}{\sigma_{\mathcal{B}}(\tilde{A})+\varepsilon}$$</div>
 <p class="eq-note">Each reward channel is normalized within its own group of $G$ completions before the two are combined, so the channel with the larger numeric range cannot dominate. A second normalization over the mini-batch $\mathcal{B}$ then stabilizes the advantage scale under both geometric objectives.</p>
 </div>
 </div></section>
 <section class="section section-tight"><div class="container">
 <h2 class="title is-3 has-text-centered">HBB grounding — 7 evaluation sets</h2>
-<p class="has-text-centered" style="margin-bottom:1.2rem;color:#475569">Switch metric with the buttons. <span class="best" style="font-weight:700">Red</span> is best, <span class="second">blue underline</span> is second best, across the whole table.</p>
+<p class="has-text-centered table-key"><span class="best">Bold</span> marks the best score. <span class="second">Underlining</span> marks the second best.</p>
 <div class="tabs is-toggle is-centered metric-tabs" data-group="hbb"><ul><li class="is-active"><a data-tab="hbb-acc05">Acc@0.5</a></li><li class=""><a data-tab="hbb-acc07">Acc@0.7</a></li><li class=""><a data-tab="hbb-overlap">mIoU</a></li></ul></div>
 <div class="tab-panes" data-group="hbb"><div class="tab-pane is-active" id="pane-hbb-acc05"><div class="table-scroll"><table class="res-table">
 <thead><tr><th class="model">Model</th><th>Params</th>
@@ -1068,7 +1064,7 @@ window.MathJax = {
 </div></section>
 <section class="section section-tight"><div class="container is-max-desktop">
 <h2 class="title is-3 has-text-centered">Data</h2>
-<p class="has-text-centered" style="margin-bottom:1.4rem;color:#475569">Training data is built on <b>refGeo</b>, aggregating five remote sensing grounding sources.</p>
+<p class="has-text-centered" style="margin-bottom:1.4rem;color:var(--text-secondary)">Training data is built on <b>refGeo</b>, aggregating five remote sensing grounding sources.</p>
 <div class="two-col">
 <div><h4 class="title is-6 has-text-centered">SFT mixture</h4><div class="table-scroll"><table class="res-table compact">
 <thead><tr>
