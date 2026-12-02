@@ -33,8 +33,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .views button[aria-pressed="true"] { background: #363636; color: white; }
 .views button:not([aria-pressed="true"]):hover { background: #f3f3f3; }
 .case-note { min-height: 5em; margin: .85rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-.project-body { padding: .75rem 1.25rem 2.5rem; }
-.chapter { padding: clamp(2rem, 4vw, 3.5rem) 0; border-top: 1px solid var(--line); }
+.chapter { padding: clamp(2rem, 4vw, 3.5rem) 1.25rem; }
 .section-intro { max-width: 760px; margin: 0 auto 1.65rem; }
 .section-intro h2 { margin: 0 0 .8rem; text-align: center; color: var(--ink); font-size: clamp(1.65rem, 3vw, 2.05rem); font-weight: 650; line-height: 1.22; letter-spacing: -.028em; }
 .concepts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.25rem; max-width: 840px; margin: 0 auto 1.7rem; }
@@ -48,7 +47,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .more-examples summary { width: fit-content; cursor: pointer; }
 .portrait { max-width: 620px; margin: 1rem auto 0; }
 .table-wrap { max-width: 760px; margin: auto; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-variant-numeric: tabular-nums; }
 caption { margin-bottom: .55rem; font-weight: 600; text-align: left; }
 .table-wrap th, .table-wrap td { padding: .7rem .55rem; text-align: right; border-bottom: 1px solid var(--line); }
 .table-wrap th:first-child { text-align: left; }
@@ -56,7 +55,7 @@ thead th { background: #f6f6f6; font-size: .87rem; }
 tbody th span { color: var(--muted); font-weight: 400; }
 .table-note, .footer { font-size: .88rem; color: var(--muted); }
 .table-note { margin-top: .7rem; }
-.footer { padding: 1.9rem 1.25rem 2.3rem; background: #fafafa; }
+.footer { padding: 1.9rem 1.25rem 2.3rem; }
 .footer p + p { margin-top: .45rem; }
 @media (max-width: 700px) {
   .case { grid-template-columns: minmax(0,1fr); gap: .9rem; max-width: 420px; }

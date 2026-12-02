@@ -1,0 +1,13 @@
+.project-sections > section,
+.project-sections + .footer {
+  background-color: #fff;
+}
+
+.project-sections > section:nth-of-type(even) {
+  background-color: #f6f6f6;
+}
+
+.project-sections > section + section,
+.project-sections + .footer {
+  border-top: 1px solid #e8e8e8;
+}

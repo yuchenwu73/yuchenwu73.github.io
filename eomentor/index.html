@@ -6,55 +6,58 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="EOMentor learns where to look and how to localize a described object in remote sensing imagery. Explore the crop tool, EarthCues dataset and Look2Box training method.">
   <title>EOMentor · Remote Sensing Visual Grounding</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAGklEQVR4nO3BAQEAAACCIP+vbkhAAQAAAO8GECAAARlDNO4AAAAASUVORK5CYII=">
+  <link rel="icon" type="image/png" sizes="32x32" href="../static/assets/project-globe.png">
   <link rel="stylesheet" href="../geobox-r1/static/css/bulma.min.css">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=2">
+  <link rel="stylesheet" href="../static/css/project-sections.css">
   <script src="project.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
-    <header class="hero publication-header">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <h1 class="title publication-title">EOMentor: Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</h1>
-              <p class="paper-authors">Yuchen Wu, Zhihao Qiu<sup>&dagger;</sup>, Tianyu Li, Yulian Li, Jinyu Guo, and Guoqing Wang</p>
-              <p class="paper-correspondence"><sup>&dagger;</sup> Corresponding author</p>
-              <p class="paper-status">Submitted to CVPR 2027</p>
-              <p class="subtitle publication-subtitle">EOMentor learns when to zoom in on an overhead image and how to place a box around the object described in a query.</p>
-              <nav class="publication-links buttons is-centered" aria-label="Explore the project">
-                <a class="button is-dark is-rounded" href="#method">Method</a>
-                <a class="button is-dark is-rounded" href="#dataset">EarthCues</a>
-                <a class="button is-dark is-rounded" href="#results">Results</a>
-              </nav>
+  <main id="main" class="project-sections">
+    <section aria-labelledby="project-title">
+      <header class="hero publication-header">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <h1 class="title publication-title" id="project-title">EOMentor: Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</h1>
+                <p class="paper-authors">Yuchen Wu, Zhihao Qiu<sup>&dagger;</sup>, Tianyu Li, Yulian Li, Jinyu Guo, and Guoqing Wang</p>
+                <p class="paper-correspondence"><sup>&dagger;</sup> Corresponding author</p>
+                <p class="paper-status">Submitted to CVPR 2027</p>
+                <p class="subtitle publication-subtitle">EOMentor learns when to zoom in on an overhead image and how to place a box around the object described in a query.</p>
+                <nav class="publication-links buttons is-centered" aria-label="Explore the project">
+                  <a class="button is-dark is-rounded" href="#method">Method</a>
+                  <a class="button is-dark is-rounded" href="#dataset">EarthCues</a>
+                  <a class="button is-dark is-rounded" href="#results">Results</a>
+                </nav>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
-    <section class="hero teaser" aria-label="Interactive grounding example">
-      <div class="container is-max-desktop">
-        <figure class="case" aria-labelledby="case-query">
-          <div class="case-frame">
-            <img id="case-image" src="assets/case-full.png" alt="Full airport image from DIOR-RSVG with the selected crop window outlined in dashed blue." fetchpriority="high" width="800" height="800">
-          </div>
-          <div class="case-controls">
-            <p class="figure-meta" id="case-source">SFT only · DIOR-RSVG · HBB</p>
-            <p class="query" id="case-query">“The airplane is below the airplane on the upper right”</p>
-            <div class="views" role="group" aria-label="Choose an example view">
-              <button type="button" data-view="full" aria-pressed="true">Full image</button>
-              <button type="button" data-view="crop" aria-pressed="false">Crop</button>
-              <button type="button" data-view="prediction" aria-pressed="false">Prediction</button>
+      </header>
+      <section class="hero teaser" aria-label="Interactive grounding example">
+        <div class="container is-max-desktop">
+          <figure class="case" aria-labelledby="case-query">
+            <div class="case-frame">
+              <img id="case-image" src="assets/case-full.png" alt="Full airport image from DIOR-RSVG with the selected crop window outlined in dashed blue." fetchpriority="high" width="800" height="800">
             </div>
-            <p id="case-note" class="case-note" aria-live="polite">The dashed blue outline marks the window selected by the SFT checkpoint.</p>
-          </div>
-        </figure>
-      </div>
+            <div class="case-controls">
+              <p class="figure-meta" id="case-source">SFT only · DIOR-RSVG · HBB</p>
+              <p class="query" id="case-query">“The airplane is below the airplane on the upper right”</p>
+              <div class="views" role="group" aria-label="Choose an example view">
+                <button type="button" data-view="full" aria-pressed="true">Full image</button>
+                <button type="button" data-view="crop" aria-pressed="false">Crop</button>
+                <button type="button" data-view="prediction" aria-pressed="false">Prediction</button>
+              </div>
+              <p id="case-note" class="case-note" aria-live="polite">The dashed blue outline marks the window selected by the SFT checkpoint.</p>
+            </div>
+          </figure>
+        </div>
+      </section>
     </section>
-    <article class="section project-body"><div class="container is-max-desktop">
-      <section aria-labelledby="method" class="chapter">
+    <section aria-labelledby="method" class="chapter">
+      <div class="container is-max-desktop">
         <header class="section-intro">
           <h2 id="method">How Look2Box learns</h2>
           <p>First, supervised demonstrations teach the student to answer on the full image or request a crop. Look2Box then corrects decisions in trajectories the student generates itself. During training, a frozen teacher can inspect verified visual cues and target outlines. At test time, the student receives the image, query and requested box type.</p>
@@ -80,8 +83,10 @@
             <figcaption><span>A useful crop reveals more detail while preserving the target.</span><a href="assets/observation-and-localization.png">Full resolution <span aria-hidden="true">↗</span></a></figcaption>
           </figure>
         </details>
-      </section>
-      <section aria-labelledby="dataset" class="chapter">
+      </div>
+    </section>
+    <section aria-labelledby="dataset" class="chapter">
+      <div class="container is-max-desktop">
         <header class="section-intro">
           <h2 id="dataset">EarthCues</h2>
           <p>EarthCues brings together <strong>167,449 grounding records</strong> from seven benchmarks. Each record pairs an image and referring expression with a target box. The same image can appear in several records when the query or target differs.</p>
@@ -90,8 +95,10 @@
           <a href="assets/earthcues.png" aria-label="Open the full-resolution EarthCues construction diagram"><img loading="lazy" src="assets/earthcues.png" width="2101" height="1319" alt="EarthCues constructs grounding examples from source records, visual cue proposals, two verification steps and optional crop demonstrations."></a>
           <figcaption><span>One verified route of one or two visual cues is selected per retained training or validation record. Eligible small targets receive a crop demonstration.</span><a href="assets/earthcues.png">Full resolution <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
-      </section>
-      <section aria-labelledby="results" class="chapter">
+      </div>
+    </section>
+    <section aria-labelledby="results" class="chapter">
+      <div class="container is-max-desktop">
         <header class="section-intro">
           <h2 id="results">Grounding results</h2>
           <p>Across <strong>62,487 official test records</strong>, Look2Box improves Acc@0.5 over the SFT-only checkpoint by <strong>3.24 percentage points</strong> for horizontal boxes and <strong>3.50 points</strong> for oriented boxes.</p>
@@ -107,8 +114,8 @@
           </table>
           <p class="table-note">Scores are macro-averaged over four HBB benchmarks and three OBB benchmarks. A prediction counts as correct at an overlap of at least 0.5, using rotated IoU for oriented boxes.</p>
         </div>
-      </section>
-    </div></article>
+      </div>
+    </section>
   </main>
   <footer class="footer"><div class="container is-max-desktop has-text-centered">
     <p><a href="../">Research homepage</a></p>
