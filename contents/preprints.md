@@ -1,25 +1,25 @@
 <p class="publication-note">
-    <sup>*</sup> Equal contribution; <sup>&dagger;</sup> Corresponding author.
+    <sup>*</sup> Equal contribution. <sup>&dagger;</sup> Corresponding author.
 </p>
 
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
-            <a href="/eomentor/"><img src="/eomentor/assets/look2box.png" class="img-fluid publication-image" loading="lazy" alt="EOMentor method overview showing view-action and geometric suffix correction in Look2Box"></a>
+            <a href="/eomentor/"><img src="/eomentor/assets/look2box.png" width="2300" height="1786" class="img-fluid publication-image" loading="lazy" alt="EOMentor method overview showing view-action and geometric suffix correction in Look2Box"></a>
         </div>
     </div>
     <div class="col-md-6">
         <h3 class="publication-title">EOMentor: Correcting Observation and Localization Errors for Remote Sensing Visual Grounding</h3>
         <p class="publication-authors"><b><u>Yuchen Wu</u></b>, Zhihao Qiu<sup>&dagger;</sup>, Tianyu Li, Yulian Li, Jinyu Guo, and Guoqing Wang</p>
         <p class="publication-info">Submitted to CVPR 2027.</p>
-        <p class="publication-links"><a href="/eomentor/">Paper website</a></p>
+        <p class="publication-links"><a href="/eomentor/" target="_blank" rel="noopener noreferrer">Project Page</a></p>
     </div>
 </div>
 
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
-            <img src="/geobox-r1/static/images/fig2-pipeline.png" class="img-fluid publication-image" alt="GeoBox-R1 Overview">
+            <img src="/geobox-r1/static/images/fig2-pipeline.png" width="1949" height="1146" class="img-fluid publication-image" alt="GeoBox-R1 Overview">
         </div>
     </div>
     <div class="col-md-6">
@@ -55,7 +55,7 @@
 <div class="publication-card row align-items-center mb-4">
     <div class="col-md-6">
         <div class="publication-image-container">
-            <img src="/static/assets/risk-otta-neurips2026.png" class="img-fluid publication-image" alt="Risk-Controlled Online Test-Time Adaptation Overview">
+            <img src="/static/assets/risk-otta-neurips2026.png" width="2608" height="1048" class="img-fluid publication-image" alt="Risk-Controlled Online Test-Time Adaptation Overview">
         </div>
     </div>
     <div class="col-md-6">

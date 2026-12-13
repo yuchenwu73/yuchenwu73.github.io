@@ -1,29 +1,9 @@
 const contentDir = '/contents/';
-const defaultLanguage = 'en';
-const supportedLanguages = ['en', 'zh'];
+const currentLanguage = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
 const sectionNames = ['home', 'publications', 'preprints', 'projects', 'competitions', 'awards'];
 
-let currentLanguage = getInitialLanguage();
-
-function getInitialLanguage() {
-    return window.location.pathname.replace(/\/$/, '').endsWith('/zh') ? 'zh' : defaultLanguage;
-}
-
 function localizedFile(name, extension) {
-    return currentLanguage === defaultLanguage
-        ? `${name}.${extension}`
-        : `${name}_${currentLanguage}.${extension}`;
-}
-
-function updateLanguageToggle() {
-    const button = document.getElementById('language-toggle');
-    if (!button) {
-        return;
-    }
-
-    const nextLanguage = currentLanguage === 'en' ? 'zh' : 'en';
-    button.innerHTML = currentLanguage === 'en' ? '中文' : 'English';
-    button.setAttribute('aria-label', `Switch to ${nextLanguage === 'en' ? 'English' : 'Chinese'}`);
+    return currentLanguage === 'zh' ? `${name}_zh.${extension}` : `${name}.${extension}`;
 }
 
 function applyConfig(config) {
@@ -91,15 +71,15 @@ function updateLastUpdatedFromGitHub() {
 }
 
 function loadLanguage() {
-    document.documentElement.lang = currentLanguage === 'zh' ? 'zh-CN' : 'en';
-    updateLanguageToggle();
-
-    return loadConfig()
-        .then(() => Promise.all(sectionNames.map(loadSection)))
-        .then(updateLastUpdatedFromGitHub)
+    return Promise.all([loadConfig(), ...sectionNames.map(loadSection)])
         .then(typesetMath)
-        .then(refreshScrollSpy)
-        .catch(error => console.log(error));
+        .then(() => {
+            refreshScrollSpy();
+            // Markdown changes the section positions after the browser first follows the hash.
+            document.querySelector('section:target')?.scrollIntoView({ behavior: 'instant' });
+        })
+        .then(updateLastUpdatedFromGitHub)
+        .catch(console.error);
 }
 
 function ensureBibtexModal() {
@@ -117,7 +97,7 @@ function ensureBibtexModal() {
         <div class="bibtex-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bibtex-modal-title">
             <div class="bibtex-modal-header">
                 <h3 id="bibtex-modal-title">BibTeX</h3>
-                <button type="button" class="bibtex-modal-close" data-bibtex-close="true" aria-label="Close">&times;</button>
+                <button type="button" class="bibtex-modal-close" data-bibtex-close="true" aria-label="${currentLanguage === 'zh' ? '关闭' : 'Close'}">&times;</button>
             </div>
             <pre id="bibtex-modal-content" class="bibtex-modal-content"></pre>
             <div class="bibtex-modal-actions">

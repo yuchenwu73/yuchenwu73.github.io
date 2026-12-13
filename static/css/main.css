@@ -317,6 +317,16 @@ body {
 /*
  * 移动端响应式（出版物 + 章节字号）
  */
+@media (max-width: 575.98px) {
+    .container.px-5 {
+        padding-inline: 1.5rem !important;
+    }
+
+    #home-subtitle {
+        font-size: min(1.85rem, 8vw);
+    }
+}
+
 @media (max-width: 768px) {
     .publication-item {
         flex-direction: column;
@@ -326,7 +336,7 @@ body {
         flex: 0 0 100%;
         margin-right: 0;
         margin-bottom: 1rem;
-        max-width: 250px;
+        max-width: min(100%, 250px);
     }
 
     .publication-content {
