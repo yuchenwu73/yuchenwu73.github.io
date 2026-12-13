@@ -23,5 +23,5 @@ My recent work on [EOMentor](/eomentor/) and [GeoBox-R1](/geobox-r1/) explores h
 ### Research Interests
 
 * Computer Vision (CV)
-* Efficient AI
-* Multimodal Large Language Models (MLLMs)
+* Large Multimodal Models (LMMs)
+* Remote Sensing Visual Grounding (RSVG)

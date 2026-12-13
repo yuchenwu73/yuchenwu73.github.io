@@ -41,6 +41,7 @@
 .headline .lab { font-size:.82rem; color:var(--text-secondary); margin-top:.35rem; }
 .metric-tabs { margin-bottom:.6rem !important; }
 .metric-tabs ul { border-bottom:none !important; }
+.metric-tabs a:focus-visible { outline:2px solid var(--primary-color); outline-offset:-3px; }
 /* Both metric tab groups use the same palette. */
 .section .tabs.metric-tabs.is-toggle li a {
   --tab-text:var(--text-secondary);
@@ -165,7 +166,13 @@ window.MathJax = {
 <section class="section section-tight"><div class="container">
 <h2 class="title is-3 has-text-centered">HBB grounding — 7 evaluation sets</h2>
 <p class="has-text-centered table-key"><span class="best">Bold</span> marks the best score. <span class="second">Underlining</span> marks the second best.</p>
-<div class="tabs is-toggle is-centered metric-tabs" data-group="hbb"><ul><li class="is-active"><a data-tab="hbb-acc05">Acc@0.5</a></li><li class=""><a data-tab="hbb-acc07">Acc@0.7</a></li><li class=""><a data-tab="hbb-overlap">mIoU</a></li></ul></div>
+<div class="tabs is-toggle is-centered metric-tabs" data-group="hbb">
+  <ul>
+    <li class="is-active"><a href="#pane-hbb-acc05" data-tab="hbb-acc05" aria-current="true">Acc@0.5</a></li>
+    <li><a href="#pane-hbb-acc07" data-tab="hbb-acc07">Acc@0.7</a></li>
+    <li><a href="#pane-hbb-overlap" data-tab="hbb-overlap">mIoU</a></li>
+  </ul>
+</div>
 <div class="tab-panes" data-group="hbb"><div class="tab-pane is-active" id="pane-hbb-acc05"><div class="table-scroll"><table class="res-table">
 <thead><tr><th class="model">Model</th><th>Params</th>
 <th>DIOR-RSVG-Test</th>
@@ -842,7 +849,13 @@ window.MathJax = {
 </div></section>
 <section class="section hero section-tight"><div class="container">
 <h2 class="title is-3 has-text-centered">OBB grounding — 3 evaluation sets</h2>
-<div class="tabs is-toggle is-centered metric-tabs" data-group="obb"><ul><li class="is-active"><a data-tab="obb-acc05">Acc@0.5</a></li><li class=""><a data-tab="obb-acc07">Acc@0.7</a></li><li class=""><a data-tab="obb-overlap">mRIoU</a></li></ul></div>
+<div class="tabs is-toggle is-centered metric-tabs" data-group="obb">
+  <ul>
+    <li class="is-active"><a href="#pane-obb-acc05" data-tab="obb-acc05" aria-current="true">Acc@0.5</a></li>
+    <li><a href="#pane-obb-acc07" data-tab="obb-acc07">Acc@0.7</a></li>
+    <li><a href="#pane-obb-overlap" data-tab="obb-overlap">mRIoU</a></li>
+  </ul>
+</div>
 <div class="tab-panes" data-group="obb"><div class="tab-pane is-active" id="pane-obb-acc05"><div class="table-scroll"><table class="res-table">
 <thead><tr><th class="model">Model</th><th>Params</th>
 <th>GeoChat*</th>
@@ -1124,13 +1137,16 @@ document.addEventListener('DOMContentLoaded', function () {
     tabs.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        tabs.querySelectorAll('li').forEach(function (li) { li.classList.remove('is-active'); });
-        a.parentElement.classList.add('is-active');
+        tabs.querySelectorAll('a').forEach(function (link) {
+          link.parentElement.classList.toggle('is-active', link === a);
+          link.setAttribute('aria-current', String(link === a));
+        });
         document.querySelectorAll('.tab-panes[data-group="' + group + '"] .tab-pane')
           .forEach(function (p) { p.classList.remove('is-active'); });
         var pane = document.getElementById('pane-' + a.dataset.tab);
         if (pane) pane.classList.add('is-active');
       });
+      if (a.hash === window.location.hash) a.click();
     });
   });
 });
