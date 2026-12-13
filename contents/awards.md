@@ -2,7 +2,7 @@
 - 🥇 First-Class Graduate Scholarship, UESTC, 2026
 - 👑 Outstanding Graduate Student Leader, UESTC, 2026
 - 🎓 **Outstanding Graduate, Anhui Province, 2025**
-- 🏆 **Outstanding Undergraduate Thesis, Anhui Computer Federation (one of 19 selected provincewide), 2025**
+- 🏆 **Outstanding Undergraduate Thesis (one of 19), Anhui Computer Federation, 2025**
 - 🥇 First-Class Scholarship (top 3%), AUST, 2024 and 2023
 - 🌟 Model Student Award (top 1%), AUST, 2024
 - 👑 Model Student Leader Award (top 0.4%), AUST, 2023
