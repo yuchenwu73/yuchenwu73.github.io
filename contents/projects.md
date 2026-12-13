@@ -12,7 +12,7 @@
             I developed LRS-DETR for my undergraduate thesis at Anhui University of Science and Technology (AUST). It uses a lightweight Transformer to detect objects in drone imagery in real time.
         </p>
         <p class="publication-info">
-            🏆 In 2025, the <i><b>Anhui Computer Federation</b></i> selected my thesis as one of <b><u>19 outstanding undergraduate theses</u></b> across the province.
+            🏆 My undergraduate thesis was <strong>one of 19</strong> honored by the Anhui Computer Federation in 2025.
         </p>
         <p class="publication-links">
             <a href="https://github.com/yuchenwu73/LRS-DETR" target="_blank" rel="noopener noreferrer">Code</a>
