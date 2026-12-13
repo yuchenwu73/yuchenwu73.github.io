@@ -82,126 +82,64 @@ function loadLanguage() {
         .catch(console.error);
 }
 
-function ensureBibtexModal() {
-    let modal = document.getElementById('bibtex-modal');
-    if (modal) {
-        return modal;
-    }
+function openBibtexModal(templateId) {
+    const source = document.getElementById(templateId);
+    if (!source) return;
 
-    modal = document.createElement('div');
+    const modal = document.createElement('dialog');
     modal.id = 'bibtex-modal';
     modal.className = 'bibtex-modal';
-    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('aria-labelledby', 'bibtex-modal-title');
     modal.innerHTML = `
-        <div class="bibtex-modal-backdrop" data-bibtex-close="true"></div>
-        <div class="bibtex-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bibtex-modal-title">
+        <div class="bibtex-modal-dialog">
             <div class="bibtex-modal-header">
                 <h3 id="bibtex-modal-title">BibTeX</h3>
-                <button type="button" class="bibtex-modal-close" data-bibtex-close="true" aria-label="${currentLanguage === 'zh' ? '关闭' : 'Close'}">&times;</button>
+                <button type="button" class="bibtex-modal-close" aria-label="${currentLanguage === 'zh' ? '关闭' : 'Close'}">&times;</button>
             </div>
-            <pre id="bibtex-modal-content" class="bibtex-modal-content"></pre>
+            <pre id="bibtex-modal-content" class="bibtex-modal-content" tabindex="0"></pre>
             <div class="bibtex-modal-actions">
-                <button type="button" id="bibtex-copy-button" class="bibtex-copy-button">Copy</button>
+                <button type="button" id="bibtex-copy-button" class="bibtex-copy-button" aria-live="polite">${currentLanguage === 'zh' ? '复制' : 'Copy'}</button>
             </div>
         </div>`;
+
+    const content = modal.querySelector('#bibtex-modal-content');
+    const button = modal.querySelector('#bibtex-copy-button');
+    content.textContent = source.textContent.trim();
+    button.addEventListener('click', () => copyBibtex(content, button));
+    modal.querySelector('.bibtex-modal-close').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => {
+        if (event.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => modal.remove());
     document.body.appendChild(modal);
-    return modal;
+    modal.showModal();
 }
 
-function getBibtexContent(sourceElement) {
-    if (!sourceElement) {
-        return '';
-    }
-
-    if (sourceElement.tagName === 'TEMPLATE') {
-        return sourceElement.innerHTML.trim();
-    }
-
-    return sourceElement.textContent.trim();
-}
-
-function openBibtexModal(templateId, title) {
-    const sourceElement = document.getElementById(templateId);
-    if (!sourceElement) {
-        return;
-    }
-
-    const modal = ensureBibtexModal();
-    const titleElement = document.getElementById('bibtex-modal-title');
-    const contentElement = document.getElementById('bibtex-modal-content');
-    const copyButton = document.getElementById('bibtex-copy-button');
-
-    titleElement.textContent = 'BibTeX';
-    contentElement.textContent = getBibtexContent(sourceElement);
-    copyButton.textContent = currentLanguage === 'zh' ? '复制' : 'Copy';
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-}
-
-function closeBibtexModal() {
-    const modal = document.getElementById('bibtex-modal');
-    if (!modal) {
-        return;
-    }
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-}
-
-function copyBibtex() {
-    const contentElement = document.getElementById('bibtex-modal-content');
-    const copyButton = document.getElementById('bibtex-copy-button');
-    const text = contentElement ? contentElement.textContent : '';
-
-    const markCopied = () => {
-        copyButton.textContent = currentLanguage === 'zh' ? '已复制' : 'Copied';
-        window.setTimeout(() => {
-            copyButton.textContent = currentLanguage === 'zh' ? '复制' : 'Copy';
-        }, 1400);
-    };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
-    } else {
-        fallbackCopy(text, markCopied);
-    }
-}
-
-function fallbackCopy(text, callback) {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', 'true');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-    callback();
-}
-
-function setupBibtexModalEvents() {
-    document.addEventListener('click', event => {
-        const bibtexButton = event.target.closest('.bibtex-button');
-        if (bibtexButton) {
-            openBibtexModal(bibtexButton.dataset.bibtexId, bibtexButton.dataset.bibtexTitle);
+async function copyBibtex(content, button) {
+    const zh = currentLanguage === 'zh';
+    try {
+        await navigator.clipboard.writeText(content.textContent);
+    } catch {
+        if (!content.isConnected) return;
+        // Keep the citation selected for manual copying if the browser blocks both methods.
+        const selection = window.getSelection();
+        selection.selectAllChildren(content);
+        let copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch {
+            // Some browsers throw instead of returning false when copying is disabled.
+        }
+        if (!copied) {
+            button.textContent = zh ? '请手动复制' : 'Copy manually';
             return;
         }
-
-        if (event.target.closest('[data-bibtex-close="true"]')) {
-            closeBibtexModal();
-            return;
-        }
-
-        if (event.target.closest('#bibtex-copy-button')) {
-            copyBibtex();
-        }
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-            closeBibtexModal();
-        }
-    });
+    }
+    const copiedLabel = zh ? '已复制' : 'Copied';
+    button.textContent = copiedLabel;
+    window.setTimeout(() => {
+        if (button.textContent === copiedLabel) button.textContent = zh ? '复制' : 'Copy';
+    }, 1400);
 }
 
 function switchLanguage() {
@@ -223,7 +161,10 @@ window.addEventListener('DOMContentLoaded', () => {
         languageToggle.addEventListener('click', switchLanguage);
     }
 
-    setupBibtexModalEvents();
+    document.addEventListener('click', event => {
+        const button = event.target.closest('.bibtex-button');
+        if (button) openBibtexModal(button.dataset.bibtexId);
+    });
 
     const navbarToggler = document.body.querySelector('.navbar-toggler');
     const responsiveNavItems = [].slice.call(
