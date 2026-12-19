@@ -1,28 +1,20 @@
-<p class="publication-note">
-    <sup>*</sup> Equal contribution. <sup>&dagger;</sup> Corresponding author.
-</p>
-
-<div class="publication-card row align-items-center mb-4">
-    <div class="col-md-6">
-        <div class="publication-image-container text-center">
-            <a href="/static/assets/urbaneagle-4k-figure-3.jpg" target="_blank" rel="noopener noreferrer" title="View Figure 3 at full size">
-                <img src="/static/assets/urbaneagle-4k-figure-3.jpg" width="300" height="348" class="img-fluid" alt="UrbanEagle-4K divides 13,261 question–answer pairs into two levels and six tasks. The icons below show 21 types of urban governance events.">
-            </a>
-        </div>
+<article class="publication-card">
+    <header>
+        <p class="publication-info"><strong>AAAI 2027</strong><span>Accepted<span class="conference-name"> · 41st AAAI Conference on Artificial Intelligence</span></span></p>
+        <h3 class="publication-title"><a href="/paper/urbaneagle-4k.pdf"><span class="term">UrbanEagle-4K</span>: A Hierarchical Benchmark with Visual Evidence Routing for <span class="term">Low-Altitude</span> Urban Governance</a></h3>
+    </header>
+    <div class="publication-image-container">
+        <a href="/static/assets/urbaneagle-4k-figure-3.jpg" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">
+            <img src="/static/assets/urbaneagle-4k-figure-3.jpg" width="1839" height="2136" alt="UrbanEagle-4K divides 13,261 question–answer pairs into two levels and six tasks. The icons below show 21 types of urban governance events.">
+        </a>
     </div>
-    <div class="col-md-6">
-        <h3 class="publication-title">
-            UrbanEagle-4K: A Hierarchical Benchmark with Visual Evidence Routing for Low-Altitude Urban Governance
-        </h3>
+    <div class="publication-details">
         <p class="publication-authors">
             Yangming Zhang<sup>*</sup>, Jiening Zhang<sup>*</sup>, <b><u>Yuchen Wu</u></b>, Zhihao Qiu, Tianyu Li, Guoqing Wang<sup>&dagger;</sup>, and Peng Wang
         </p>
-        <p class="publication-info">
-            Accepted to the 41st AAAI Conference on Artificial Intelligence (<i><b>AAAI 2027</b></i>).
-        </p>
         <p class="publication-links">
-            <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
-            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-urbaneagle4k">BibTeX</button>
+            <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#paper"></use></svg>PDF</a>
+            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-urbaneagle4k"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#cite"></use></svg>BibTeX</button>
         </p>
         <script type="application/x-bibtex" id="bibtex-urbaneagle4k">
 @inproceedings{zhang2027urbaneagle,
@@ -34,28 +26,26 @@
 }
         </script>
     </div>
-</div>
+</article>
 
-<div class="publication-card row align-items-center mb-4">
-    <div class="col-md-6">
-        <div class="publication-image-container">
-            <img src="/static/assets/apcr-yolov8-applsci2024.png" width="2186" height="1656" class="img-fluid publication-image" alt="APCR-YOLOv8 architecture for UAV material delivery">
-        </div>
+<article class="publication-card">
+    <header>
+        <p class="publication-info"><strong>Applied Sciences 2024</strong><span>Vol. 14, No. 15, Article 6621</span></p>
+        <h3 class="publication-title"><a href="/paper/applsci-14-06621-v2.pdf">Advanced UAV Material Transportation and Precision Delivery Utilizing the <span class="term">Whale-Swarm</span> Hybrid Algorithm (WSHA) and <span class="term">APCR-YOLOv8</span> Model</a></h3>
+    </header>
+    <div class="publication-image-container">
+        <a href="/static/assets/apcr-yolov8-applsci2024.png" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">
+            <img src="/static/assets/apcr-yolov8-applsci2024.png" width="2186" height="1656" loading="lazy" alt="APCR-YOLOv8 architecture for UAV material delivery">
+        </a>
     </div>
-    <div class="col-md-6">
-        <h3 class="publication-title">
-            Advanced UAV Material Transportation and Precision Delivery Utilizing the Whale-Swarm Hybrid Algorithm (WSHA) and APCR-YOLOv8 Model
-        </h3>
+    <div class="publication-details">
         <p class="publication-authors">
             <b><u>Yuchen Wu</u></b>, Zhijian Wei, Huilin Liu<sup>&dagger;</sup>, Jiawei Qi, Xu Su, Jiqiang Yang, and Qinglin Wu
         </p>
-        <p class="publication-info">
-            <i><b>Applied Sciences</b></i>, vol. 14, no. 15, article 6621, 2024.
-        </p>
         <p class="publication-links">
-            <a href="https://doi.org/10.3390/app14156621" target="_blank" rel="noopener noreferrer">DOI</a>
-            <a href="/paper/applsci-14-06621-v2.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
-            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-applsci2024">BibTeX</button>
+            <a href="https://doi.org/10.3390/app14156621" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#external"></use></svg>DOI</a>
+            <a href="/paper/applsci-14-06621-v2.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#paper"></use></svg>PDF</a>
+            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-applsci2024"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#cite"></use></svg>BibTeX</button>
         </p>
         <script type="application/x-bibtex" id="bibtex-applsci2024">
 @article{wu2024advanced,
@@ -71,28 +61,26 @@
 }
         </script>
     </div>
-</div>
+</article>
 
-<div class="publication-card row align-items-center mb-4">
-    <div class="col-md-6">
-        <div class="publication-image-container">
-            <img src="/static/assets/deeplabv3plus-auteee2023.png" width="7323" height="3543" class="img-fluid publication-image" alt="Improved DeepLabV3+ scene segmentation overview">
-        </div>
+<article class="publication-card">
+    <header>
+        <p class="publication-info"><strong title="2023 IEEE 6th International Conference on Automation, Electronics and Electrical Engineering">IEEE AUTEEE 2023</strong><span>Shenyang, China · pp. 855–860</span></p>
+        <h3 class="publication-title"><a href="/paper/Using_Improved_DeepLabV3_for_Complex_Scene_Segmentation.pdf">Using Improved DeepLabV3+ for Complex Scene Segmentation</a></h3>
+    </header>
+    <div class="publication-image-container">
+        <a href="/static/assets/deeplabv3plus-auteee2023.png" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">
+            <img src="/static/assets/deeplabv3plus-auteee2023.png" width="7323" height="3543" loading="lazy" alt="Improved DeepLabV3+ scene segmentation overview">
+        </a>
     </div>
-    <div class="col-md-6">
-        <h3 class="publication-title">
-            Using Improved DeepLabV3+ for Complex Scene Segmentation
-        </h3>
+    <div class="publication-details">
         <p class="publication-authors">
             <b><u>Yuchen Wu</u></b><sup>*</sup>, Jin Li<sup>*</sup>, and Junkai Yang<sup>*&dagger;</sup>
         </p>
-        <p class="publication-info">
-            2023 IEEE 6th International Conference on Automation, Electronics and Electrical Engineering (<i><b>AUTEEE</b></i>), Shenyang, China, pp. 855–860.
-        </p>
         <p class="publication-links">
-            <a href="https://doi.org/10.1109/AUTEEE60196.2023.10408693" target="_blank" rel="noopener noreferrer">DOI</a>
-            <a href="/paper/Using_Improved_DeepLabV3_for_Complex_Scene_Segmentation.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
-            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-auteee2023">BibTeX</button>
+            <a href="https://doi.org/10.1109/AUTEEE60196.2023.10408693" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#external"></use></svg>DOI</a>
+            <a href="/paper/Using_Improved_DeepLabV3_for_Complex_Scene_Segmentation.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#paper"></use></svg>PDF</a>
+            <button type="button" class="bibtex-button" data-bibtex-id="bibtex-auteee2023"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#cite"></use></svg>BibTeX</button>
         </p>
         <script type="application/x-bibtex" id="bibtex-auteee2023">
 @inproceedings{wu2023using,
@@ -106,4 +94,4 @@
 }
         </script>
     </div>
-</div>
+</article>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="scholar" viewBox="0 0 24 24"><path d="m1.5 9 10.5-5L22.5 9 12 14zM6 11.5v5q6 5 12 0v-5M22 10v6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.2a11 11 0 0 1 5.8 0c2.21-1.51 3.19-1.2 3.19-1.2.63 1.6.23 2.79.11 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.71 5.44-5.3 5.73.42.36.79 1.07.79 2.16l-.01 3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M8.5 12h7m-7 4h5"/></symbol>
+  <symbol id="cite" viewBox="0 0 24 24"><path d="M9.5 5H3v6.5h4C7 15 5.5 16 3 17v2c4.5-1 6.5-4 6.5-8zM21 5h-6.5v6.5h4c0 3.5-1.5 4.5-4 5.5v2c4.5-1 6.5-4 6.5-8z"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M9 5H4v15h15v-5m-6-12h8v8M10 14 21 3"/></symbol>
+</svg>

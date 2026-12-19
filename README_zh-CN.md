@@ -9,51 +9,23 @@
 
 这是我的个人学术主页的源代码，托管在 [https://yuchenwu73.github.io](https://yuchenwu73.github.io)。
 
-## 特性
+## 维护和预览
 
-- **基于Markdown的内容**：所有内容部分都使用Markdown文件编写，便于编辑
-- **LaTeX支持**：可以使用LaTeX语法和MathJax编写数学公式
-- **响应式设计**：基于Bootstrap的移动端友好布局
-- **自动更新**：最后更新日期通过 GitHub REST API 自动获取最近 commit 时间，`config.yml` 中保留静态兜底值
+[英文首页](index.html)和[中文首页](zh/index.html)在关闭 JavaScript 时仍可显示个人简介和联系方式。简介下方直接展示已发表论文，预印本单独列出。
 
-## 项目结构
+- 教育经历、研究方向、论文、项目、竞赛和荣誉从 [contents/](contents/) 读取。更新时同步修改中英文文件。
+- 论文、预印本和项目都使用完整的概览图或模型架构图。图片与外层链接指向同一份原图，`alt` 用作图注。论文 PDF 放在 [paper/](paper/) 中。每篇论文的 BibTeX 标识需唯一，并与复制按钮使用的标识一致。
+- 最近更新日期从 GitHub 获取。请求失败时使用 `contents/config.yml` 和 `contents/config_zh.yml` 中的日期。访客计数不可用时自动隐藏。
+- 首页配色、图标和交互代码位于 [static/](static/) 中。排版和交互约定见 [DESIGN.md](DESIGN.md)。
+- [EOMentor](eomentor/) 和 [GeoBox-R1](geobox-r1/) 各自使用独立的项目页面。
 
-```
-.
-├── contents/              # 内容文件
-│   ├── config.yml        # 英文网站配置
-│   ├── config_zh.yml     # 中文网站配置
-│   ├── home.md           # 英文主页部分
-│   ├── home_zh.md        # 中文主页部分
-│   ├── publications.md   # 英文发表论文部分
-│   ├── publications_zh.md# 中文发表论文部分
-│   └── ...               # 其他中英文内容部分
-├── static/
-│   ├── assets/           # 图片和其他资源
-│   ├── css/             # 样式表
-│   └── js/              # JavaScript文件
-├── paper/               # 论文PDF文件
-└── index.html           # 主HTML文件
+在仓库根目录启动本地服务器，让浏览器能正确读取 Markdown 文件和站内资源。
+
+```bash
+python3 scripts/preview-homepage.py
 ```
 
-## 本地开发
-
-在本地查看网站：
-
-1. 克隆此仓库
-2. 在浏览器中打开`index.html`，或
-3. 使用本地服务器（推荐）：
-   ```bash
-   python -m http.server 8000
-   ```
-   然后访问`http://localhost:8000`
-
-## 更新内容
-
-- **个人信息**：编辑`contents/config.yml`和`contents/config_zh.yml`
-- **各部分内容**：编辑`contents/`文件夹中对应的`.md`和`_zh.md`文件
-- **图片**：替换`static/assets/`中的文件
-- **发表论文**：更新`contents/publications.md`并将PDF文件添加到`paper/`文件夹
+打开[英文版](http://127.0.0.1:4173/)或[中文版](http://127.0.0.1:4173/zh/)预览。修改后刷新浏览器，按 `Ctrl+C` 停止。仅需 Python 3.9 或更高版本，无需额外安装依赖。
 
 ## 许可证
 
@@ -64,5 +36,5 @@
 本网站基于以下优秀项目和个人的工作构建：
 
 - **原始模板**：[Sen Li的学术主页模板](https://github.com/senli1073/senli1073.github.io) - 一个简洁优雅的支持Markdown的学术个人网站模板
-- **Bootstrap主题**：[Start Bootstrap - New Age](https://github.com/StartBootstrap/startbootstrap-new-age) - 底层Bootstrap主题
+- **Bootstrap主题**：[Start Bootstrap - New Age](https://github.com/StartBootstrap/startbootstrap-new-age) - 旧版主页使用的 Bootstrap 主题
 - **特别感谢**：感谢Sen Li创建并分享了原始模板，使本网站得以实现

@@ -1,6 +1,5 @@
-- 🥈 “华为杯”第二十三届中国研究生数学建模竞赛二等奖，2026
-- 🥈 “华为杯”第二十二届中国研究生数学建模竞赛二等奖，2025
-- 🥈 第十九届“挑战杯”中国移动全国大学生课外学术科技作品竞赛“揭榜挂帅”专项赛（人工智能赛道）二等奖，2025
-- 🥈 四川省国际大学生创新大赛银奖，2025
-- 🥇 美国大学生数学建模竞赛（ICM）M 奖（Meritorious Winner），2024
-- 🥈 “高教社杯”全国大学生数学建模竞赛安徽赛区二等奖，2023
+- <span class="year">2025、2026</span> <span>“华为杯”中国研究生数学建模竞赛**全国二等奖**</span>
+- <span class="year">2025</span> <span>第十九届“挑战杯”揭榜挂帅专项赛<span class="award-note">（人工智能赛道）</span>**全国二等奖**</span>
+- <span class="year">2025</span> <span>四川省国际大学生创新大赛银奖</span>
+- <span class="year">2024</span> <span>美国大学生数学建模竞赛（ICM）M 奖<span class="award-note">（Meritorious Winner）</span></span>
+- <span class="year">2023</span> <span>“高教社杯”全国大学生数学建模竞赛<span class="award-note">安徽赛区二等奖</span></span>

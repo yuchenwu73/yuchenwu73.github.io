@@ -1,6 +1,5 @@
-- 🥈 Second Prize, “HUAWEI Cup” The 23rd China Post-Graduate Mathematical Contest in Modeling, 2026
-- 🥈 Second Prize, “HUAWEI Cup” The 22nd China Post-Graduate Mathematical Contest in Modeling, 2025
-- 🥈 Second Prize, “Jiebang Guashuai” Grand Challenge (AI Track), 19th “Challenge Cup” China Mobile National College Students’ Extracurricular Academic Science and Technology Competition, 2025
-- 🥈 Silver Award, Sichuan International College Students’ Innovation Competition, 2025
-- 🥇 Meritorious Winner (M Award), Interdisciplinary Contest in Modeling (ICM), 2024
-- 🥈 Second Prize, Anhui Division, “Higher Education Press Cup” Contemporary Undergraduate Mathematical Contest in Modeling (CUMCM), 2023
+- <span class="year">2025, 2026</span> <span>**National Second Prize**, China Post-Graduate Mathematical Contest in Modeling (Huawei Cup)</span>
+- <span class="year">2025</span> <span>**National Second Prize**, 19th Challenge Cup, Open Challenge Track (Artificial Intelligence)</span>
+- <span class="year">2025</span> <span>Silver Award, Sichuan International College Students’ Innovation Competition</span>
+- <span class="year">2024</span> <span>Meritorious Winner, Interdisciplinary Contest in Modeling (ICM)</span>
+- <span class="year">2023</span> <span>Second Prize (Anhui Division), Contemporary Undergraduate Mathematical Contest in Modeling (CUMCM)</span>

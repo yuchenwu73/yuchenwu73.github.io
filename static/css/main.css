@@ -1,583 +1,322 @@
-/* 导入外部样式表 - 包含基础样式定义和通用组件样式 */
-@import "./styles.css";
-
-/*
- * 全局 CSS 变量定义 - 集中管理主题色与字体栈
- *
- * 字体栈对齐主流学术主页模板：
- *   - Academic Pages / Minimal Mistakes: 系统无衬线字体栈
- *   - al-folio / Jon Barron 风格: Roboto/Lato 风格干净无衬线
- *   - 中文回退: PingFang SC / Microsoft YaHei / Noto/Source Han Sans
- */
 :root {
-    --h-title-color: #3948d2;                /* 蓝紫色标题主题色 */
-    --academic-text-color: #24292f;          /* 学术风格主体文字色 */
-    --academic-muted-color: #3d444d;         /* 学术风格次要文字色 */
-    --academic-title-color: #111827;         /* 学术风格标题色 */
-    --academic-border-color: #d8dee4;        /* 学术风格边框色 */
-    --bs-body-font-family: -apple-system, BlinkMacSystemFont, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+    --ink: #0d233f;
+    --body: #2e425a;
+    --muted: #586a80;
+    --blue: #164fa7;
+    --line: #dbe4ed;
+    --pale: #f1f6fc;
+    --display: Georgia, "Times New Roman", "Noto Serif CJK SC", "Songti SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --bar: 68px;
 }
+* { box-sizing: border-box; }
+main section, main :focus-visible { scroll-margin-top: calc(var(--bar) + 16px); }
+body { margin: 0; color: var(--body); background: white; font: 16px/1.65 var(--sans); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #3472ce; outline-offset: 4px; }
+h1,h2,h3,p,ul { margin: 0; }
+h1,h2,h3 { color: var(--ink); line-height: 1.2; text-wrap: balance; }
+h1 { font-family: var(--display); }
+h2 { font-size: clamp(26px, 2.35vw, 32px); font-weight: 600; letter-spacing: -.02em; }
+html:lang(zh-CN) h2 { font-size: clamp(25px, 2.5vw, 32px); font-weight: 650; letter-spacing: .01em; }
+a { color: var(--blue); text-decoration: none; text-underline-offset: .22em; }
+a:hover { text-decoration: underline; }
+button { cursor: pointer; background: none; border: 0; font: inherit; padding: 0; color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.icon { display: inline-block; width: 1.22em; height: 1.22em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { width: min(1120px, calc(100% - 112px)); margin-inline: auto; }
+.skip { position: fixed; left: 14px; top: 14px; padding: 10px; background: white; z-index: 3; }
+.skip:not(:focus) { clip-path: inset(50%); }
 
-/*
- * 页面顶部导航栏样式 - 边框 + 高 z-index 保证滚动时常驻可见
- */
-.header {
-    border-bottom: solid 2px var(--bs-blue);
-    z-index: 10000;
+/* The same section destinations work on both language routes. */
+.masthead { position: sticky; top: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.95); backdrop-filter: blur(14px); z-index: 2; }
+#mainNav, .brand, #navbarResponsive, #language-toggle, #menu-toggle, .contact a,
+.publication-links, footer .wrap, footer .top { display: flex; align-items: center; }
+#mainNav { height: var(--bar); gap: clamp(18px, 2.2vw, 36px); }
+#mainNav a { text-decoration: none; color: var(--ink); }
+.brand { margin-right: auto; gap: 10px; font-size: 19px; font-weight: 680; letter-spacing: -.025em; white-space: nowrap; }
+#navbarResponsive { gap: clamp(16px, 1.9vw, 30px); }
+.nav-link, #language-toggle { font-size: 15px; font-weight: 500; padding-block: 9px; }
+.nav-link { position: relative; }
+#mainNav a:hover, #mainNav a.active { color: var(--blue); }
+.nav-link.active::after { position: absolute; content: ""; bottom: -13px; inset-inline: 0; height: 2px; background: var(--blue); }
+#language-toggle { gap: 7px; font-size: 14px; border: 1px solid #d4deec; border-radius: 8px; padding: 6px 11px; }
+#language-toggle:hover { background: var(--pale); }
+#menu-toggle { display: none; }
+
+/* A drawing of mountains sits behind the portrait and fades before the text. */
+#home {
+    position: relative; isolation: isolate; border-bottom: 1px solid #dbe5f0;
+    background: linear-gradient(112deg, #fff 16%, #f6faff 92%);
 }
-
-/* 页面底部背景 - 使用主题色 */
-.bg-bottom {
-    background-color: var(--h-title-color);
+#home::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: url("../assets/panorama.webp") right 44% / max(86%, 1040px) auto no-repeat;
+    mask-image: linear-gradient(90deg, transparent 34%, #0001 54%, #0002 60%, #000c 73%, #000 98%);
 }
-
-/*
- * 顶部横幅/英雄区域 - 背景图 + 遮罩 + 标题
- */
-.top-section {
-    position: relative;
-    padding: 10rem 0;
-    background-position: center;
-    background-size: cover;
-    height: 25rem;
+.intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(246px, 31%);
+    column-gap: 5%; align-content: center; padding-block: clamp(38px, 3.1vw, 52px);
 }
-
-.top-section h2 {
-    font-weight: 650;
-    letter-spacing: 0.045em;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+h1 { display: flex; gap: 20px; align-items: center; align-self: end; font-size: clamp(50px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; }
+h1 span { display: inline-block; color: #405b7e; font: 600 .65em/1 var(--display); letter-spacing: .04em; padding-left: 20px; border-left: 1px solid #b5c7dd; }
+html:lang(zh-CN) h1 { font-size: clamp(45px,4vw,54px); font-weight: 700; letter-spacing: .01em; }
+h1 span:lang(en) { font-size: .84em; font-weight: 500; letter-spacing: -.025em; }
+.profile-photo {
+    position: relative; grid-column: 2; grid-row: 1/4; align-self: center; justify-self: center;
+    width: min(82%, 250px); aspect-ratio: 1; border-radius: 50%; isolation:isolate;
 }
-
-/* 中文版顶部横幅标题 - 字距更大 */
-html[lang="zh-CN"] .top-section h2 {
-    letter-spacing: 0.22em;
+.portrait {
+    width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 50% 45%;
+    box-shadow: 0 0 0 5px white, 0 12px 32px #10294430;
 }
-
-.top-section .top-section-content {
-    position: relative;
-    z-index: 1;               /* 在遮罩层之上 */
+.profile-photo::before, .profile-photo::after {
+    content: ""; pointer-events: none; position: absolute; border-radius: inherit;
 }
-
-/* 顶部横幅遮罩层 - 增强标题对比度 */
-.top-section:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+.profile-photo::before { inset: -17px; border: 1px solid #3468b172; }
+.profile-photo::after {
+    inset: -23px; background: conic-gradient(from -.32deg, #2a5796 0 .64deg, transparent .64deg 90deg, #2a5796 90deg 90.64deg, transparent 90.64deg 180deg, #2a5796 180deg 180.64deg, transparent 180.64deg 270deg, #2a5796 270deg 270.64deg, transparent 270.64deg);
+    mask-image: radial-gradient(closest-side,transparent calc(100% - 11px), black calc(100% - 11px));
 }
-
-/*
- * 章节标题 - 使用主题色 + 学术主页字体栈
- */
-section header h2 {
-    font-family: var(--bs-body-font-family) !important;
-    color: var(--h-title-color);
-    font-size: 2.3rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    line-height: 1.25;
-    margin-bottom: 1.2rem;
+.bio { margin-block: 16px 15px; max-width: 700px; font-size: 17px; line-height: 1.57; }
+.bio p { text-wrap: pretty; }
+.bio p+p { margin-top: 10px; }
+.bio strong, .honors strong { color: var(--ink); font-weight: 650; }
+.bio:lang(zh-CN) p { line-height: 1.8; }
+.bio a { font-weight: 500; }
+.bio strong:lang(zh-CN), .bio a[href^="/"], .bio a[href*="faculty."] { white-space: nowrap; }
+@media (min-width: 1030px) {
+    .bio .recent-work { display: block; }
 }
+.contact { display: flex; align-self: start; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 550; }
+.contact a { gap: 7px; min-height: 38px; color: var(--ink); }
+.contact .icon { color: var(--blue); width: 20px; height: 20px; }
+.contact a:hover { color: var(--blue); }
 
-/*
- * 章节正文样式
- */
-section .main-body {
-    color: var(--academic-text-color);
-    font-size: 1.24rem;
-    font-weight: 400;
-    line-height: 1.72;
-}
-
-section .main-body p,
-section .main-body li {
-    color: var(--academic-text-color);
-}
-
-/*
- * 背景渐变 - 章节交替背景
- */
-.bg-gradient-primary-to-secondary-light {
-    background: linear-gradient(45deg, #fcfcfc, #ffffff) !important;
-}
-
-.bg-gradient-primary-to-secondary-gray {
-    background: linear-gradient(45deg, #f0f0f0, #f1f1f1) !important;
-}
-
-.on-top {
-    position: relative;
-    z-index: 10000;
-}
-
-/*
- * 头像 - 响应式定位与尺寸
- */
-#avatar {
-    position: relative;
-    height: 0;                                /* 高度为0避免占位 */
-    top: min(-65px, max(-100px, calc(-1*100vw/12))); /* 视窗宽度自适应上移 */
-    max-width: 55em;
-    margin: 0 1.5rem 0 0;
-    float: right;
-    z-index: 9000;
-}
-
-#avatar img {
-    height: max(130px, min(200px, calc(100vw/6))); /* 130~200px 视窗自适应高度 */
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-}
-
-@media screen and (max-width: 991px) {
-    #avatar {
-        margin: 0;
-    }
-}
-
-/*
- * 链接 - 蓝色 + 细下划线
- */
-a {
-    color: #1a73e8;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-}
-
-/*
- * 全站统一字体（中英混排回退）
- */
-body,
-.main-body,
-.navbar,
-.footer-content,
-.publication-card,
-.publication-title,
-.publication-authors,
-.publication-info,
-.publication-note,
-.font-alt {
-    font-family: var(--bs-body-font-family) !important;
-    text-rendering: optimizeLegibility;
-}
-
-body {
-    color: var(--academic-text-color);
-    font-weight: 400;
-}
-
-/*
- * 页脚布局
- */
-.footer-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-/*
- * 出版物列表布局
- */
-.publication-item {
-    display: flex;
-    margin-bottom: 2rem;
-    align-items: flex-start;
-    justify-content: space-between;
-}
-
-.publication-image {
-    flex: 0 0 40%;
-    margin-right: 1.5rem;
-}
-
-.publication-image img {
-    max-width: 100%;
-    max-height: 280px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    object-fit: cover;
-}
-
-.publication-content {
-    flex: 1;
-    width: 55%;
-}
-
-/* 出版物标题 */
-.publication-title {
-    color: var(--academic-title-color);
-    font-size: 1.32rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.38;
-    margin-bottom: 0.65rem;
-}
-
-.publication-subtitle {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 400;
-    color: var(--academic-text-color);
-    opacity: 0.72;
-    margin-top: 0.3rem;
-}
-
-/* 作者列表 */
-.publication-authors {
-    color: var(--academic-text-color);
-    font-size: 1.14rem;
-    font-weight: 500;
-    line-height: 1.62;
-    margin-bottom: 0.6rem;
-}
-
-/* 期刊/会议名称 + 出版信息共享样式 */
-.publication-info,
-.publication-venue {
-    color: var(--academic-muted-color);
-    font-size: 1.11rem;
-    font-weight: 500;
-    line-height: 1.62;
-}
-
-.publication-info {
-    margin-bottom: 0.8rem;
-}
-
-.publication-venue {
-    font-style: italic;
-    margin-bottom: 0.5rem;
-}
-
-/* 作者姓名加粗+下划线 */
-.publication-authors b u {
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-    text-decoration-skip-ink: none;
-}
-
-/* 期刊/会议名称加粗+倾斜 */
-.publication-info i b,
-.publication-info b i {
-    font-weight: 700;
-    font-style: italic;
-}
-
-/* 奖项名称加粗+下划线 */
-.publication-info b u,
-.publication-info u b {
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-    text-decoration-skip-ink: none;
-}
-
-.publication-description {
-    margin-bottom: 0.5rem;
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
-/* 出版物列表前的提示性说明（* 共同一作 / † 通讯作者） */
-.publication-note {
-    color: var(--academic-text-color);
-    font-size: 1.12rem;
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    line-height: 1.5;
-    margin: -0.25rem 0 1.5rem 0;
-}
-
-/*
- * 出版物卡片
- */
+/* Fit the original paper and project diagrams without cropping. */
+.listing { margin-top: 56px; }
+#publications { margin-top: clamp(28px, 2.6vw, 42px); }
+.section-top { justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.listing > h2, .section-top { display: flex; align-items: center; border-bottom: 1px solid #cbd8e6; padding-bottom: 15px; }
+.publication-note { font-size: 14px; color: var(--muted); }
+.publication-note sup { font-weight: 600; font-size: .9em; }
+.publication-note sup+sup { margin-inline-start: 8px; }
 .publication-card {
-    background: #ffffff;
-    border: 1px solid var(--academic-border-color);
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
-    box-shadow: 0 2px 10px rgba(27, 31, 36, 0.08);
+    display: grid; grid-template-columns: minmax(270px, 30%) minmax(0,1fr);
+    column-gap: clamp(26px,2.9vw,42px); padding-block: 28px;
 }
-
-.publication-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
+.publication-card header { grid-column: 2; align-self: end; }
+.publication-image-container { grid-area: 1 / 1 / 3 / 2; align-self: center; }
+.publication-details { grid-column: 2; align-self: start; }
+.publication-card+.publication-card { border-top: 1px solid var(--line); }
+.publication-image-container a {
+    display: block; position: relative; padding: 10px; cursor: zoom-in;
+    border: 1px solid var(--line); border-radius: 12px; background: white;
 }
+.publication-image-container img {
+    width: 100%; height: auto; max-height: clamp(204px, 17vw, 240px); object-fit: contain;
+}
+.publication-image-container a::after {
+    content: ""; position: absolute; inset: auto 10px 10px auto; width: 30px; height: 30px;
+    border-radius: 50%; background: #fffe url("../assets/zoom.svg") center/17px no-repeat;
+    box-shadow: 0 1px 4px #10203c25;
+}
+.publication-image-container a:is(:hover,:focus-visible)::after { background-color: white; }
+.term { white-space: nowrap; }
+.publication-title a { color: inherit; }
+.publication-title a:hover { color: var(--blue); }
+.background > p a, #home-md a, .bio a {
+    text-decoration: underline; text-decoration-thickness: 1px;
+    text-decoration-color: #1d61b737; text-underline-offset: .18em;
+}
+:is(.bio, .background) a:hover { text-decoration-color: currentColor; }
+.publication-title { font-size: clamp(20px,1.6vw,23px); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; font-weight: 650; }
+.publication-title:lang(zh-CN) { letter-spacing: 0; text-wrap: balance; line-height: 1.45; font-size: 21px; }
+.publication-subtitle { font-size: 15px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+.publication-authors { margin-top: 9px; line-height: 1.5; text-wrap: pretty; }
+.publication-authors u { text-decoration: none; }
+.publication-authors b { color: var(--ink); white-space: nowrap; }
+header .publication-info { display: flex; align-items: center; gap: 5px 12px; flex-wrap: wrap; margin: 0 0 9px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.publication-info strong { font-size: 13px; color: #124e9e; background: #e8f2ff; display: inline-block; padding: 3px 9px; border-radius: 5px; font-weight: 650; }
+#preprints .publication-info strong { color: #136159; background: #e8f5f2; }
+#projects .publication-info { margin-top: 8px; }
+sup { line-height: 0; color: var(--blue); }
+p.publication-links { flex-wrap: wrap; gap: 5px 22px; margin-top: 11px; }
+.publication-links a, .bibtex-button {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--blue); font-weight: 600; font-size: 15px; line-height: 1.5; min-height: 34px;
+}
+.publication-links .icon { width: 17px; height: 17px; }
+.bibtex-button:hover { text-decoration: underline; text-underline-offset: .22em; }
+/* Education and links from each research interest to a concrete example. */
+.background > p { margin: 21px 0 28px; max-width: 94ch; text-wrap: pretty; }
+#home-md { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 84px); }
+#home-md h3 { font-size: 20px; margin-bottom: 17px; }
+#home-md ul, .honors ul { list-style: none; padding-left: 0; }
+#home-md ul { grid-row: 2; }
+#home-md ul:first-of-type li { position: relative; padding-left: 25px; line-height: 1.52; }
+#home-md ul:first-of-type li:not(:last-child) { padding-bottom: 24px; }
+#home-md ul:first-of-type li:not(:last-child)::before {
+    content: ""; position: absolute; top: 11px; bottom: -11px; left: 5px; border-left: 1px solid #b2c9e4;
+}
+#home-md ul:first-of-type li::after {
+    content: ""; position: absolute; top: 6px; left: 0; width: 11px; height: 11px;
+    box-sizing: border-box; border-radius: 50%; border: 2px solid var(--blue); background: white;
+}
+#home-md ul:first-of-type li:first-child::after { background: var(--blue); box-shadow: 0 0 0 4px #e7f0fe; }
+#home-md small { display: block; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#home-md strong { display: block; color: var(--ink); font-size: 17px; margin-block: 3px; }
+#home-md li span { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+#home-md li span a { color: inherit; }
+#home-md li span a:hover { color: var(--blue); }
+#home-md ul:last-child li {
+    display: grid; grid-template-columns: 1fr auto; align-items: center;
+    column-gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--line);
+}
+#home-md ul:last-child li:first-child { padding-top: 0; }
+#home-md ul:last-child a { white-space: nowrap; font-size: 15px; font-weight: 550; }
+#home-md ul:last-child a::after { content: "↗"; display: inline-block; margin-left: 6px; }
+.honors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 52px; padding-bottom: 70px; }
+.honors h2 { font-size: clamp(26px, 2.2vw, 30px); }
+.honors li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 13px 0; line-height: 1.5; text-wrap: pretty; }
+.honors li+li { border-top: 1px solid var(--line); }
+.honors:lang(zh-CN) strong, .award-note { white-space: nowrap; }
+.year { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 781px) {
+    .honors > section { display: grid; grid-template-rows: auto 1fr; }
+    .honors ul { display: grid; height: 100%; }
+    .honors li { align-content: center; }
+}
+footer { background: var(--pale); color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { flex-wrap: wrap; gap: 12px 30px; padding-block: 30px; }
+footer .top { margin-left: auto; gap: 6px; }
+.top .icon { transform: rotate(-90deg); }
+.bibtex-modal { width: min(700px, 93vw); padding: 25px; border-radius: 15px; border: 0; color: var(--body); }
+.bibtex-modal::backdrop, .figure-viewer::backdrop { background: #0c1d37b5; }
+.bibtex-modal-header { display: flex; align-items: center; justify-content: space-between; }
+.dialog-close {
+    display: grid; place-items: center; border: 1px solid #cbd6e3;
+    width: 42px; height: 42px; border-radius: 50%; color: var(--ink); background: white;
+    font-size: 24px; line-height: 1;
+}
+.dialog-close:hover { background: var(--ink); border-color: var(--ink); color: white; }
+.bibtex-modal-content { overflow: auto; max-height: 52vh; background: var(--pale); border-radius: 8px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bibtex-modal-actions { text-align: right; }
+.bibtex-copy-button { padding: 9px 21px; background: var(--blue); color: white; border-radius: 7px; }
+/* Figures remain links to the original files without JavaScript. */
+.figure-viewer { width: min(94vw, 1040px); max-width: 94vw; max-height: 94dvh; border: 0; padding: 0; color: var(--ink); border-radius: 14px; }
+.figure-viewer header { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; padding: 9px 16px; border-bottom: 1px solid var(--line); }
+.figure-viewer a { font-size: 14px; font-weight: 550; }
+.figure-viewer figure { margin: 0; }
+.figure-viewer figcaption {
+    text-align: center; text-wrap: pretty; padding: 2px 18px 15px; font-size: 14px;
+    color: var(--body); line-height: 1.5; min-height: 58px;
+}
+.figure-viewer img { width: 100%; height: min(68dvh, 780px); min-height: 124px; margin-inline: auto; max-height: calc(94dvh - 128px); padding: 12px; object-fit: contain; }
+@media (max-width: 490px) {
+    .figure-viewer header { padding: 8px; }
+    .figure-viewer figcaption { min-height: 0; padding: 5px 12px 14px; text-align: left; }
+    .figure-viewer .dialog-close { margin-left: auto; }
+    .figure-viewer { inset-block-start: 10dvh; margin-block: 0 auto; max-height: 84dvh; }
+    .figure-viewer img { height: auto; max-height: calc(84dvh - 140px); padding: 8px; }
+}
+body:has(dialog[open]) { overflow: hidden; }
+.load-error { padding-top: 15px; }
+.load-error button { color: var(--blue); text-decoration: underline; }
 
-/*
- * 移动端响应式（出版物 + 章节字号）
- */
-@media (max-width: 575.98px) {
-    .container.px-5 {
-        padding-inline: 1.5rem !important;
+@media (max-width: 1100px) {
+    .wrap { width: calc(100% - 72px); }
+    .intro { column-gap: 4%; }
+    .contact { column-gap: 18px; }
+}
+@media (min-width: 971px) and (max-width: 1080px) {
+    #navbarResponsive { gap: 14px; }
+    #mainNav { gap: 16px; }
+    .nav-link { font-size: 14px; }
+}
+@media (max-width: 970px) {
+    :root { --bar: 62px; }
+    #navbarResponsive { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border-bottom: 1px solid var(--line); box-shadow: 0 15px 16px #1529430c; padding: 10px 36px 20px; max-height: calc(100dvh - var(--bar)); overflow-y: auto; }
+    #navbarResponsive.open { display: grid; gap: 0; }
+    .nav-link.active::after { display: none; }
+    #menu-toggle { display: flex; justify-content: center; height: 44px; width: 44px; margin-right: -9px; font-size: 18px; }
+    #menu-toggle[aria-expanded="false"] .icon:last-child, #menu-toggle[aria-expanded="true"] .icon:first-child { display: none; }
+    .profile-photo { width: 78%; }
+    #home::before { mask-image: linear-gradient(to right,transparent 45%, #0002 62%, #000 89%); }
+    .contact { display: grid; grid-template-columns: max-content max-content; gap: 1px 22px; }
+    .publication-card { column-gap: 26px; }
+    .honors { gap: 28px; }
+}
+@media (max-width: 780px) {
+    .wrap { width: min(620px, calc(100% - 44px)); }
+    #navbarResponsive { padding-inline: 22px; }
+    #home { background: white; }
+    #home::before {
+        width: 100%; height: min(36vw, 162px); opacity: .83;
+        background-size: auto 184px; background-position: right 52%;
+        mask-image: linear-gradient(to right, transparent 14%, #000 95%), linear-gradient(to top, transparent, #000 29%);
+        mask-composite: intersect;
     }
-
-    #home-subtitle {
-        font-size: min(1.85rem, 8vw);
-    }
+    .intro { grid-template-columns: minmax(0,1fr) 27%; column-gap: 12px; padding: 25px 0 19px; }
+    .profile-photo { grid-row: 1; width: min(100%,112px); }
+    .portrait { box-shadow: 0 0 0 3px white, 0 4px 14px #10294428; }
+    .profile-photo::before { inset: -8px; }
+    .profile-photo::after { display: none; }
+    h1 { display: block; font-size: clamp(39px,9.4vw,54px); align-self: center; }
+    html:lang(zh-CN) h1 { font-size: clamp(34px,8vw,46px); }
+    h1 span { display: block; margin-top: .3em; padding: 0; border: 0; font-size: .7em; }
+    h1 span:lang(en) { font-size: .8em; }
+    .bio, .contact { grid-column: 1/-1; }
+    .bio { margin-block: 17px 12px; font-size: 15.5px; line-height: 1.55; }
+    h1:lang(en) { font-size: clamp(35px,9.3vw,52px); }
+    .bio:lang(zh-CN) p { line-height: 1.74; }
+    .contact { font-size: 14px; gap: 0 14px; grid-template-columns: auto auto; justify-content: start; }
+    .contact a { gap: 6px; min-height: 40px; }
+    .contact .icon { width: 17px; }
+    #publications, #preprints { display: flex; flex-direction: column; }
+    .section-top { display: contents; }
+    .section-top h2 { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+    .publication-note { order: 1; font-size: 13px; }
+    .publication-card, #home-md, .honors { display: block; }
+    .listing { margin-top: 46px; }
+    .publication-card { padding-block: 20px 28px; }
+    header .publication-info { font-size: 13px; }
+    .publication-card p { line-height: 1.5; }
+    .publication-subtitle, #projects .publication-info, .publication-authors { font-size: 15px; }
+    .publication-image-container { margin: 16px 0 13px; }
+    .publication-image-container img { max-height: min(84vw, 340px); }
+    .publication-title, .publication-title:lang(zh-CN) { font-size: 19px; letter-spacing: -.01em; }
+    .publication-links :is(a,button) { padding-block: 9px; }
+    #home-md h3 { margin-block: 28px 14px; }
+    .honors { padding-bottom: 45px; }
+    footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+    footer .wrap > span { grid-column: 1; }
+    footer .wrap > a:first-of-type { grid-row: 1; grid-column: 2; text-align: right; }
+}
+@media (max-width: 520px) {
+    h2, .honors h2 { font-size: clamp(22px, 6.1vw, 26px); }
+    .honors li { grid-template-columns: 1fr; row-gap: 4px; }
+    .conference-name { display: none; }
+    .brand { font-size: 18px; gap: 7px; }
+    .brand img { width: 30px; }
+    #mainNav { gap: 12px; }
+    #language-toggle { font-size: 13px; padding: 5px 8px; }
+}
+@media (max-width: 370px) {
+    .wrap { width: calc(100% - 32px); }
+    .contact { font-size: 12px; gap: 0 9px; }
+    .contact .icon { width: 14px; }
+    .contact a { gap: 4px; }
+    footer { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    a,button { transition: background-color .16s, color .16s, border-color .16s; }
 }
 
-@media (max-width: 768px) {
-    .publication-item {
-        flex-direction: column;
-    }
-
-    .publication-image {
-        flex: 0 0 100%;
-        margin-right: 0;
-        margin-bottom: 1rem;
-        max-width: min(100%, 250px);
-    }
-
-    .publication-content {
-        width: 100%;
-    }
-
-    section .main-body {
-        font-size: 1.14rem;
-        line-height: 1.68;
-    }
-
-    section header h2 {
-        font-size: 1.85rem;
-    }
-
-    .publication-title {
-        font-size: 1.24rem;
-    }
-}
-
-/*
- * 项目列表（Projects section）
- */
-.project-container {
-    display: flex;
-    margin-bottom: 2rem;
-    background-color: rgba(255, 255, 255, 0.03);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.project-image {
-    flex: 0 0 40%;
-    max-width: 40%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f5f5f5;
-}
-
-.project-img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-}
-
-.project-content {
-    flex: 0 0 60%;
-    max-width: 60%;
-    padding: 1.5rem;
-}
-
-.project-content h3 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-    color: var(--bs-secondary);
-}
-
-.project-content p {
-    margin-bottom: 1rem;
-}
-
-.project-content ul {
-    padding-left: 1.2rem;
-    margin-bottom: 1rem;
-}
-
-.project-links {
-    margin-top: 1rem;
-}
-
-.project-link {
-    display: inline-block;
-    padding: 0.375rem 0.75rem;
-    background-color: var(--bs-primary);
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    margin-right: 0.5rem;
-    transition: background-color 0.3s;
-}
-
-.project-link:hover {
-    background-color: var(--bs-secondary);
-    color: white;
-}
-
-@media (max-width: 768px) {
-    .project-container {
-        flex-direction: column;
-    }
-
-    .project-image, .project-content {
-        flex: 0 0 100%;
-        max-width: 100%;
-    }
-
-    .project-image {
-        max-height: 250px;
-    }
-}
-
-/*
- * 语言切换按钮
- */
-.language-toggle {
-    border: 1px solid #304EA4;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #304EA4;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1;
-    padding: 0.45rem 0.9rem;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.language-toggle:hover,
-.language-toggle:focus {
-    background: #304EA4;
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-/*
- * 出版物链接按钮（PDF / Link / BibTeX）
- */
-.publication-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-}
-
-.publication-links a,
-.publication-links button {
-    border: 0;
-    cursor: pointer;
-    display: inline-block;
-    padding: 6px 18px;
-    background-color: #d7e8f9;
-    color: #304EA4;
-    text-decoration: none;
-    border-radius: 20px;
-    font-family: var(--bs-body-font-family) !important;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.5;
-    text-align: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.publication-links a:hover,
-.publication-links button:hover,
-.publication-links a:focus,
-.publication-links button:focus {
-    background-color: #c4dcf5;
-    color: #1f3f91;
-    transform: translateY(-1px);
-}
-
-/*
- * BibTeX 弹窗
- */
-.bibtex-modal {
-    width: min(760px, calc(100vw - 2rem));
-    max-height: calc(100vh - 4rem);
-    max-height: calc(100dvh - 4rem);
-    margin: 2rem auto;
-    padding: 0;
-    border: 0;
-    border-radius: 14px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
-    overscroll-behavior: contain;
-}
-
-.bibtex-modal::backdrop {
-    background: rgba(17, 24, 39, 0.55);
-}
-
-.bibtex-modal-dialog {
-    display: flex;
-    flex-direction: column;
-    max-height: inherit;
-    padding: 1.25rem;
-}
-
-.bibtex-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.bibtex-modal-header h3 {
-    margin: 0;
-    color: var(--academic-title-color);
-    font-size: 1.2rem;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.bibtex-modal-close {
-    border: 0;
-    background: transparent;
-    color: #3d444d;
-    cursor: pointer;
-    font-size: 1.8rem;
-    line-height: 1;
-}
-
-.bibtex-modal-content {
-    margin: 0;
-    padding: 1rem;
-    overflow: auto;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    background: #f6f8fa;
-    border: 1px solid #d8dee4;
-    border-radius: 10px;
-    color: #24292f;
-    font-family: Monaco, Consolas, "Lucida Console", monospace;
-    font-size: 0.92rem;
-    line-height: 1.55;
-}
-
-.bibtex-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 1rem;
-}
-
-.bibtex-copy-button {
-    border: 0;
-    border-radius: 20px;
-    background: #304EA4;
-    color: #ffffff;
-    cursor: pointer;
-    font-weight: 700;
-    padding: 0.5rem 1rem;
+.background > p:lang(zh-CN) { max-width: none; }
+#visitors { max-height: 20px; }
+@media (max-width: 780px) {
+    footer .wrap > #license-link { grid-area: 2/2; text-align: right; }
+    #visitors { grid-area: 3/1; }
+    footer .top { grid-area: 3/2; }
 }
