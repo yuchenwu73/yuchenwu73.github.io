@@ -1,13 +1,15 @@
+.project-sections > header,
 .project-sections > section,
 .project-sections + .footer {
   background-color: #fff;
 }
 
-.project-sections > section:nth-of-type(even) {
+/* Count a standalone title header as the first band. */
+.project-sections > section:nth-child(even) {
   background-color: #f6f6f6;
 }
 
-.project-sections > section + section,
+.project-sections > section:not(:first-child),
 .project-sections + .footer {
   border-top: 1px solid #e8e8e8;
 }
