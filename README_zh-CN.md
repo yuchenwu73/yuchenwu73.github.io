@@ -15,7 +15,7 @@
 
 - 教育经历、研究方向、论文、项目、竞赛和荣誉从 [contents/](contents/) 读取。更新时同步修改中英文文件。
 - 论文、预印本和项目都使用完整的概览图或模型架构图。图片与外层链接指向同一份原图，`alt` 用作图注。论文 PDF 放在 [paper/](paper/) 中。每篇论文的 BibTeX 标识需唯一，并与复制按钮使用的标识一致。
-- 最近更新日期从 GitHub 获取。请求失败时使用 `contents/config.yml` 和 `contents/config_zh.yml` 中的日期。访客计数不可用时自动隐藏。
+- 页脚从网页和各栏目的 Markdown 响应中读取最新的有效 `Last-Modified` 时间。线上显示最近一次发布的日期，没有有效时间时自动隐藏日期。版权年份随日历更新。两者均按北京时间显示，无需手改日期或调用 GitHub API。
 - 首页配色、图标和交互代码位于 [static/](static/) 中。排版和交互约定见 [DESIGN.md](DESIGN.md)。
 - [EOMentor](eomentor/) 和 [GeoBox-R1](geobox-r1/) 各自使用独立的项目页面。
 

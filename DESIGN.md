@@ -1,7 +1,7 @@
 # Design
 
 ## Source of truth
-Active, 2026-12-20. Covers the English and Chinese homepage at / and /zh/. The starting point is Git commit 298929c. Evidence includes both HTML pages, contents/*.md, the YAML translations, static/assets/profile.jpg, the EOMentor and GeoBox-R1 project pages and the existing mobile and citation controls. The standalone project pages own their figures and remain independent.
+Active, 2026-12-20. Covers the English and Chinese homepage at / and /zh/. The starting point is Git commit 298929c. Evidence includes both HTML pages, contents/*.md, static/assets/profile.jpg, the EOMentor and GeoBox-R1 project pages and the existing mobile and citation controls. The standalone project pages own their figures and remain independent.
 
 ## Brand
 Yuchen Wu, a computer vision researcher at UESTC. Use his name, mountain portrait, affiliations, real overhead imagery and published project links. Avoid generic campus headlines, generated results and inflated claims.
@@ -31,13 +31,13 @@ Target WCAG 2.2 AA. Use keyboard-operable menus, labelled controls, visible focu
 Use a constrained reading width on desktops, a collapsible navigation on tablets, and stack each paper’s figure and citation on phones. Keep name and portrait together on smaller screens. Fit 320 CSS pixels without horizontal scrolling.
 
 ## Interaction states
-Keep the profile and contact links readable without JavaScript. Language changes retain the visible section. When competition and award headings share a row, preserve the selected destination. Failed section requests provide a retry. Use a static update date on GitHub API failure. Keep manual selection if clipboard access fails.
+Keep the profile and contact links readable without JavaScript. Language changes retain the visible section. When competition and award headings share a row, preserve the selected destination. Failed section requests provide a retry. Use the latest valid same-origin modification date, hiding it when unavailable. Calendar year and release date are independent and use Beijing time. Keep manual selection if clipboard access fails.
 
 ## Content voice
 Short first-person descriptions in the reader’s language. Preserve names, author order, venues, submission status, award dates and original resource links. Do not infer acceptance from a file name. Link official institution names. Keep degrees and dates as text, use secondary styling for departments and pair each research interest with one project. Identify the advisor’s school separately from the student’s degree program. List the years of repeat awards together. Keep different honors in separate entries. Omit percentiles and cohort counts throughout the homepage. Give the highest distinction names more emphasis than dates or awarding organizations.
 
 ## Implementation constraints
-Static GitHub Pages, local Markdown and YAML readers, no new dependencies. Inspect English and Chinese at desktop and mobile widths, verify citations, local assets, language switching, the background anchor and figure dialogs. Check that Escape restores focus to the initiating control. Do not push from preview work.
+Static GitHub Pages, local Markdown reader, no new dependencies. Inspect English and Chinese at desktop and mobile widths, verify citations, local assets, language switching, the background anchor and figure dialogs. Check that Escape restores focus to the initiating control. Do not push from preview work.
 
 ## Artwork and reference figures
 The panorama is decorative artwork generated with the built-in image tool. It is not a geographic dataset or evidence from a paper. The portrait is the original profile.jpg. All research previews below are drawn from material already in the project. Each image link retains its full figure.

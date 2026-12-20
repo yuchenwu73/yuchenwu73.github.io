@@ -2,28 +2,39 @@ const contentDir = '/contents/';
 const currentLanguage = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
 const sectionNames = ['home', 'publications', 'preprints', 'projects', 'competitions', 'awards'];
 
-function localizedFile(name, extension) {
-    return currentLanguage === 'zh' ? `${name}_zh.${extension}` : `${name}.${extension}`;
+const timeZone = 'Asia/Shanghai';
+const siteDate = new Intl.DateTimeFormat(currentLanguage === 'zh' ? 'zh-CN' : 'en-US', {
+    timeZone, year: 'numeric', month: 'long', day: 'numeric',
+});
+const siteYear = new Intl.DateTimeFormat('en', {timeZone, year: 'numeric'});
+
+function updateCopyright() {
+    const year = Number(siteYear.format(Date.now()));
+    document.getElementById('copyright-end').textContent = year > 2024 ? `–${year}` : '';
 }
 
-async function loadText(name, type) {
-    const response = await fetch(contentDir + localizedFile(name, type));
-    if (!response.ok) throw new Error(response.statusText);
-    return response.text();
-}
-
-async function loadConfig() {
-    const config = jsyaml.load(await loadText('config', 'yml'));
-    for (const [key, value] of Object.entries(config)) {
-        const element = document.getElementById(key);
-        if (element) element.innerHTML = value;
-    }
+// Pages serves the deployment timestamp on site files. Local previews may
+// have different file dates, so an older response must never win a race.
+let latestModified = 0;
+function recordModified(response) {
+    if (!response.ok) return;
+    const timestamp = Date.parse(response.headers.get('Last-Modified'));
+    if (!Number.isFinite(timestamp) || timestamp <= latestModified) return;
+    latestModified = timestamp;
+    const time = document.getElementById('last-updated');
+    time.dateTime = new Date(timestamp).toISOString();
+    time.textContent = siteDate.format(timestamp);
+    time.parentElement.hidden = false;
 }
 
 async function loadSection(name) {
     const section = document.getElementById(name + '-md');
     try {
-        section.innerHTML = marked.parse(await loadText(name, 'md'));
+        const suffix = currentLanguage === 'zh' ? '_zh' : '';
+        const response = await fetch(`${contentDir}${name}${suffix}.md`, {cache: 'no-cache'});
+        if (!response.ok) throw new Error(response.statusText);
+        section.innerHTML = marked.parse(await response.text());
+        recordModified(response);
         section.classList.remove('load-error');
         if (window.MathJax?.typesetPromise) await MathJax.typesetPromise([section]);
     } catch {
@@ -34,28 +45,6 @@ async function loadSection(name) {
         retry.onclick = () => loadSection(name);
         section.replaceChildren(retry);
     }
-}
-
-function formatLastUpdated(date) {
-    if (currentLanguage === 'zh') {
-        return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
-    }
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
-function updateLastUpdatedFromGitHub() {
-    return fetch('https://api.github.com/repos/yuchenwu73/yuchenwu73.github.io/commits?per_page=1')
-        .then(response => {
-            if (!response.ok) throw new Error('GitHub API error: ' + response.status);
-            return response.json();
-        })
-        .then(commits => {
-            if (!Array.isArray(commits) || commits.length === 0) return;
-            const element = document.getElementById('last-updated');
-            if (!element) return;
-            element.textContent = formatLastUpdated(new Date(commits[0].commit.author.date));
-        })
-        .catch(error => console.log('Last-updated fallback to config:', error));
 }
 
 function openFigure(link) {
@@ -215,6 +204,13 @@ function setupNavigation() {
     return highlight;
 }
 
+updateCopyright();
+window.addEventListener('pageshow', updateCopyright);
+window.setInterval(updateCopyright, 60_000);
+fetch(location.pathname, {method: 'HEAD', cache: 'no-cache'})
+    .then(recordModified)
+    .catch(() => { /* Markdown responses can still supply the date. */ });
+
 const visitors = document.getElementById('visitors');
 visitors.onload = () => { visitors.hidden = false; };
 visitors.src = visitors.dataset.src;
@@ -237,4 +233,3 @@ Promise.all(sectionNames.map(loadSection)).then(() => {
     document.querySelector('section:target')?.scrollIntoView({behavior: 'instant'});
     highlight();
 });
-loadConfig().catch(console.warn).then(updateLastUpdatedFromGitHub);

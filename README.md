@@ -15,7 +15,7 @@ The [English homepage](index.html) and [Chinese homepage](zh/index.html) show th
 
 - Update education, research interests, papers, projects, competitions and awards in [contents/](contents/). Keep the English and Chinese files in sync.
 - For publications, preprints and projects, use the same complete overview or architecture diagram for the image and its enclosing link. The image alt text doubles as its caption. Put PDFs in [paper/](paper/). Keep an entry’s citation ID unique and match the ID on its BibTeX button.
-- Keep the GitHub update date fallback in `contents/config.yml` and `contents/config_zh.yml`. The visitor badge is optional and hides if unavailable.
+- The footer shows the newest valid `Last-Modified` timestamp from the page and its Markdown files. On GitHub Pages this reflects the published build. If no timestamps are available, the date stays hidden. The copyright year follows the calendar. Both dates use Beijing time and require no manual edits or GitHub API requests.
 - Homepage styles, local icons and interactions live in [static/](static/). See [DESIGN.md](DESIGN.md) for responsive layout and interaction details.
 - The [EOMentor](eomentor/) and [GeoBox-R1](geobox-r1/) project pages have their own layouts.
 
