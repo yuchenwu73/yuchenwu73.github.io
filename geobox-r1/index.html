@@ -11,27 +11,44 @@
 <meta property="og:url" content="https://yuchenwu73.github.io/geobox-r1/"/>
 <meta property="og:image" content="https://yuchenwu73.github.io/geobox-r1/static/images/fig2-pipeline.png"/>
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="../static/assets/project-globe.png?v=2">
+<link rel="icon" type="image/svg+xml" href="static/images/mark.svg">
 <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 <link rel="stylesheet" href="static/css/bulma.min.css">
 <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
 <link rel="stylesheet" href="static/css/bulma-slider.min.css">
 <link rel="stylesheet" href="static/css/index.css?v=3">
-<link rel="stylesheet" href="../static/css/project-sections.css">
+<link rel="stylesheet" href="../static/css/project-sections.css?v=3">
 <style>
 .hero.is-head { background:#fff; }
 .hero.is-head .hero-body { padding:clamp(2.75rem, 6vw, 4.5rem) 1.5rem 1.25rem; }
 .hero.is-head .publication-title { color:#252525 !important; line-height:1.2 !important;
-  margin:0 auto 1.35rem !important; text-wrap:balance; }
+  margin:0 auto 1.35rem !important; text-wrap:balance; font-size:clamp(1.65rem,3.25vw,2.65rem) !important; letter-spacing:-.025em; }
 .hero.is-head .publication-authors { color:#353535; margin-bottom:0; }
+.hero.is-head .author-block { display:inline; white-space:nowrap; margin-right:0; }
+.hero.is-head .term { white-space:nowrap; }
 .hero.is-head .institution { margin-top:.45rem; }
 .hero.is-head .author-notes { margin-top:.4rem; color:#626262; }
 .hero.is-head .venue { margin-top:.8rem; color:#505050; font-weight:600; }
 .hero.is-head .publication-links { display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
 .hero.is-head .publication-links a { margin:0; }
-.hero.is-head .publication-links .button.is-dark { background:#333 !important; box-shadow:none; }
+.hero.is-head .publication-links .icon img { height:1.32em; width:1.32em; max-width:none; }
+.hero.is-head .publication-links .button.is-dark { background:#333 !important; box-shadow:none; transition:background-color .15s, transform .15s !important; }
 .hero.is-head .publication-links .button.is-dark:hover,
 .hero.is-head .publication-links .button.is-dark:focus-visible { background:#151515 !important; }
+@media (max-width: 520px) {
+  .hero.is-head .hero-body { padding:2rem 1rem .5rem; }
+  .hero.is-head .publication-links { gap:.4rem; }
+  .hero.is-head .author-notes { font-size:.86rem !important; }
+  .hero.is-head .link-block { margin:0; }
+  .hero.is-head .publication-links .button {
+    font-size:.82rem !important; padding:.55rem .75rem !important;
+    margin:0 !important; min-height:42px; width:auto;
+  }
+  .hero.is-head .publication-links .format { display:none; }
+}
+@media (max-width: 379px) {
+  .hero.is-head .publication-links .button { padding:.45rem .52rem !important; font-size:.77rem !important; }
+}
 .hero.section-tight > .container { width:100%; min-width:0; }
 .teaser-wrap { max-width:1000px; margin:0 auto; }
 .teaser-wrap video { width:100%; border-radius:12px; box-shadow:var(--shadow-lg); display:block; }
@@ -107,7 +124,7 @@ window.MathJax = {
 <section aria-labelledby="project-title">
 <header class="hero is-head"><div class="hero-body"><div class="container is-max-desktop">
 <div class="columns is-centered"><div class="column has-text-centered">
-<h1 class="title is-2 publication-title" id="project-title">GeoBox-R1: Curriculum-Guided SFT and Geometric RL for Unified Box-Level Remote Sensing Visual Grounding</h1>
+<h1 class="title is-2 publication-title" id="project-title"><span class="project-name">GeoBox-R1:</span> <span class="term">Curriculum-Guided</span> SFT and Geometric RL for Unified <span class="term">Box-Level</span> Remote Sensing Visual Grounding</h1>
 <div class="is-size-5 publication-authors"><span class="author-block">Chenxi Lan<sup>*</sup></span>,
 <span class="author-block">Yuchen Wu<sup>*</sup></span>,
 <span class="author-block">Minghang Zhou</span>,
@@ -115,17 +132,17 @@ window.MathJax = {
 <span class="author-block">Zhihao Qiu</span>,
 <span class="author-block">Guoqing Wang<sup>†</sup></span></div>
 <div class="is-size-6 publication-authors institution">University of Electronic Science and Technology of China</div>
-<div class="is-size-6 publication-authors author-notes"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</div>
+<div class="is-size-6 publication-authors author-notes"><span class="term"><sup>*</sup>Equal contribution</span> &nbsp; <span class="term"><sup>†</sup>Corresponding author</span></div>
 <p class="venue">Preprint, 2026</p>
-<div class="publication-links"><span class="link-block"><a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer"
+<div class="publication-links"><span class="link-block"><a href="/paper/geobox-r1.pdf" aria-label="Paper (PDF)" target="_blank" rel="noopener noreferrer"
    class="external-link button is-normal is-rounded is-dark">
-   <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (PDF)</span></a></span>
-<span class="link-block"><a href="https://github.com/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer"
+   <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span><span>Paper<span class="format"> (PDF)</span></span></a></span>
+<span class="link-block"><a href="https://github.com/yuchenwu73/GeoBox-R1" aria-label="GitHub source code" target="_blank" rel="noopener noreferrer"
    class="external-link button is-normal is-rounded is-dark">
-   <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
-<span class="link-block"><a href="https://huggingface.co/yuchenwu73/GeoBox-R1" target="_blank" rel="noopener noreferrer"
+   <span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span><span>GitHub</span></a></span>
+<span class="link-block"><a href="https://huggingface.co/yuchenwu73/GeoBox-R1" aria-label="Hugging Face model" target="_blank" rel="noopener noreferrer"
    class="external-link button is-normal is-rounded is-dark">
-   <span class="icon"><i class="fas fa-robot"></i></span><span>Model</span></a></span></div>
+   <span class="icon" aria-hidden="true"><img src="static/images/hf-logo.svg" alt="" width="22" height="22"></span><span>Hugging Face</span></a></span></div>
 </div></div></div></div></header>
 <section class="hero teaser"><div class="container is-max-desktop"><div class="hero-body">
 <div class="teaser-wrap"><video controls autoplay muted loop playsinline><source src="static/videos/geobox-r1-demo.mp4" type="video/mp4"></video></div>

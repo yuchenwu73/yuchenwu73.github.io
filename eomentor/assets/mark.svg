@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>EOMentor</title>
+  <path d="M2 32C11 17 21 11 32 11s21 6 30 21C53 47 43 53 32 53S11 47 2 32Z" fill="#087C80"/>
+  <path d="M2 32c9 15 19 21 30 21s21-6 30-21C50 36 42 37 32 37S14 36 2 32Z" fill="#12395B"/>
+  <circle cx="32" cy="32" r="16" fill="#fff"/>
+  <circle cx="32" cy="32" r="11" fill="#103C59"/>
+  <circle cx="32" cy="32" r="5" fill="#41DBCB"/>
+  <path d="m45 2 2.8 7.2L55 12l-7.2 2.8L45 22l-2.8-7.2L35 12l7.2-2.8Z" fill="#F6A328"/>
+</svg>

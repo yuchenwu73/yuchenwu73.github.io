@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>GeoBox-R1</title>
+  <path d="M16 6H6v10M48 6h10v10M6 48v10h10m32 0h10V48" stroke="#163E7F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 6 55 19 32 32 9 19Z" fill="#52B9FD"/>
+  <path d="M9 23 30 35v23L9 46Z" fill="#2363CE"/>
+  <path d="M55 23 34 35v23l21-12Z" fill="#183E90"/>
+</svg>

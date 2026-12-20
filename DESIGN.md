@@ -52,5 +52,9 @@ The panorama is decorative artwork generated with the built-in image tool. It is
 | Risk-controlled adaptation | Original adaptation framework diagram |
 | LRS-DETR | Original project diagram |
 
+## Project identity
+
+Use project SVG marks only as browser favicons. Keep both project headings text-only. EOMentor uses the observation eye in `eomentor/assets/mark.svg`. GeoBox-R1 uses the framed cube in `geobox-r1/static/images/mark.svg`. Resource links use the PDF and GitHub icons bundled with the project and the [official Hugging Face mark](https://huggingface.co/brand). Present EOMentor in paper order, with the full motivation figure followed by EarthCues, Look2Box and results. Keep each figure visible before its explanation. Only show resources with a working destination. Keep review PDFs out of the site.
+
 ## Open questions
 None for this revision. Omit CV and presentation links.
