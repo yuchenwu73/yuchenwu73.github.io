@@ -16,7 +16,7 @@
 
 <article class="publication-card">
     <header>
-        <p class="publication-info"><strong>Preprint</strong><span>2026</span></p>
+        <p class="publication-info"><strong>Preprint</strong><span>Submitted to <a href="https://2027.ieeeicme.org/" target="_blank" rel="noopener noreferrer">ICME 2027</a></span></p>
         <h3 class="publication-title"><a href="/paper/geobox-r1.pdf"><span class="term">GeoBox-R1</span>: <span class="term">Curriculum-Guided</span> SFT and Geometric RL for Unified <span class="term">Box-Level</span> Remote Sensing Visual Grounding</a></h3>
     </header>
     <div class="publication-image-container">
@@ -26,7 +26,7 @@
     </div>
     <div class="publication-details">
         <p class="publication-authors">
-            Chenxi Lan<sup>*</sup>, <b><u>Yuchen Wu</u></b><sup>*</sup>, Minghang Zhou, Tianyu Li, Zhihao Qiu, and Guoqing Wang<sup>&dagger;</sup>
+            <b><u>Yuchen Wu</u></b><sup>*</sup>, Chenxi Lan<sup>*</sup>, Minghang Zhou, Tianyu Li, Zhihao Qiu, and Guoqing Wang<sup>&dagger;</sup>
         </p>
         <p class="publication-links">
             <a href="/paper/geobox-r1.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#paper"></use></svg>PDF</a>
@@ -38,11 +38,11 @@
 @misc{geoboxr1,
   title  = {GeoBox-R1: Curriculum-Guided SFT and Geometric RL for
             Unified Box-Level Remote Sensing Visual Grounding},
-  author = {Lan, Chenxi and Wu, Yuchen and Zhou, Minghang and
+  author = {Wu, Yuchen and Lan, Chenxi and Zhou, Minghang and
             Li, Tianyu and Qiu, Zhihao and Wang, Guoqing},
   year   = {2026},
   url    = {https://yuchenwu73.github.io/geobox-r1/},
-  note   = {Preprint}
+  note   = {Preprint, submitted to {ICME} 2027}
 }
         </script>
     </div>

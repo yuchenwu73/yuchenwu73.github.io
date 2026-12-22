@@ -10,10 +10,12 @@
     </div>
     <div class="publication-details">
         <p class="publication-authors">
-            Yangming Zhang<sup>*</sup>, Jiening Zhang<sup>*</sup>, <b><u>Yuchen Wu</u></b>, Zhihao Qiu, Tianyu Li, Guoqing Wang<sup>&dagger;</sup>, and Peng Wang
+            <a href="https://pengwei-yang.github.io/mig-lab-website/members/yangmingzhang.html" target="_blank" rel="noopener noreferrer">Yangming Zhang</a><sup>*</sup>, Jiening Zhang<sup>*</sup>, <b><u>Yuchen Wu</u></b><sup>*</sup>, Zhihao Qiu<sup>&dagger;</sup>, Tianyu Li<sup>&dagger;</sup>, Guoqing Wang, and Peng Wang
         </p>
         <p class="publication-links">
             <a href="/paper/urbaneagle-4k.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#paper"></use></svg>PDF</a>
+            <a href="https://buffazombie.github.io/UrbanEagle-4K-project/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#globe"></use></svg>Project Page</a>
+            <a href="https://github.com/buffazombie/UrbanEagle-4K" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#github"></use></svg>Code</a>
             <button type="button" class="bibtex-button" data-bibtex-id="bibtex-urbaneagle4k"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#cite"></use></svg>BibTeX</button>
         </p>
         <script type="application/x-bibtex" id="bibtex-urbaneagle4k">
