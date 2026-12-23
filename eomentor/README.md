@@ -6,6 +6,8 @@ Yuchen Wu, Zhihao Qiu†, Tianyu Li, Yulian Li, Jinyu Guo, and Guoqing Wang
 
 † Corresponding author. Preprint, 2026. Submitted to CVPR 2027.
 
+[Code on GitHub](https://github.com/yuchenwu73/EOMentor)
+
 ## Motivation
 
 ![Figure 1 compares direct and crop-assisted airplane grounding, incomplete crops of a car and corner placement on a bridge.](assets/observation-and-localization.png)

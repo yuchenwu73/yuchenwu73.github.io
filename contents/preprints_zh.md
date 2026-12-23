@@ -11,7 +11,10 @@
     </div>
     <div class="publication-details">
         <p class="publication-authors"><b><u>Yuchen Wu</u></b>, Zhihao Qiu<sup>&dagger;</sup>, Tianyu Li, Yulian Li, Jinyu Guo, and Guoqing Wang</p>
-        <p class="publication-links"><a href="/eomentor/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#globe"></use></svg>项目主页</a></p>
+        <p class="publication-links">
+            <a href="/eomentor/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#globe"></use></svg>项目主页</a>
+            <a href="https://github.com/yuchenwu73/EOMentor" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/static/assets/symbols.svg#github"></use></svg>代码</a>
+        </p>
     </div>
 </article>
 
